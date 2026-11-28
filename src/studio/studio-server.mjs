@@ -97,16 +97,70 @@ function truncateEcho(val, maxLen = 64) {
   return s.length > maxLen ? `${s.slice(0, maxLen)}...` : s;
 }
 
+const MAX_GRACEFUL_DRAIN_EXTRA_BYTES = 4 * 1024 * 1024;
+const MAX_GRACEFUL_DRAIN_MS = 400;
+
+function drainOversizedBody(req, maxDiscardBytes, timeoutMs = MAX_GRACEFUL_DRAIN_MS) {
+  if (req.complete || req.readableEnded || req.destroyed) {
+    return Promise.resolve({ drained: true });
+  }
+  return new Promise((resolve) => {
+    let discarded = 0;
+    let done = false;
+    const finish = (drained) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      req.removeListener('data', onData);
+      req.removeListener('end', onEnd);
+      req.removeListener('aborted', onAbort);
+      req.removeListener('error', onAbort);
+      req.removeListener('close', onAbort);
+      resolve({ drained });
+    };
+    const onData = (chunk) => {
+      discarded += chunk.length;
+      if (discarded > maxDiscardBytes) {
+        finish(false);
+      }
+    };
+    const onEnd = () => finish(true);
+    const onAbort = () => finish(false);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    timer.unref?.();
+    req.on('data', onData);
+    req.once('end', onEnd);
+    req.once('aborted', onAbort);
+    req.once('error', onAbort);
+    req.once('close', onAbort);
+    req.resume();
+  });
+}
+
 function readJsonBody(req, maxBytes = MAX_BODY_BYTES) {
   const limitLabel = `${Math.round(maxBytes / (1024 * 1024))} MiB`;
   return new Promise((resolve, reject) => {
-    const contentLength = Number(req.headers['content-length']);
-    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    const rejectOversized = (alreadyReadBytes, expectedTotalBytes = null) => {
       const err = new Error(`Request payload exceeds the ${limitLabel} safety limit.`);
       err.statusCode = 413;
       err.closeConnection = true;
-      req.resume();
-      reject(err);
+      const maxGracefulTotal = maxBytes + MAX_GRACEFUL_DRAIN_EXTRA_BYTES;
+      if (Number.isFinite(expectedTotalBytes) && expectedTotalBytes > maxGracefulTotal) {
+        err.forceDestroy = true;
+        req.resume();
+        reject(err);
+        return;
+      }
+      const remainingDrainCap = Math.max(0, maxGracefulTotal - alreadyReadBytes);
+      drainOversizedBody(req, remainingDrainCap).then(({ drained }) => {
+        err.forceDestroy = !drained;
+        reject(err);
+      });
+    };
+
+    const contentLength = Number(req.headers['content-length']);
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+      rejectOversized(0, contentLength);
       return;
     }
 
@@ -119,11 +173,8 @@ function readJsonBody(req, maxBytes = MAX_BODY_BYTES) {
       total += chunk.length;
       if (total > maxBytes) {
         settled = true;
-        const err = new Error(`Request payload exceeds the ${limitLabel} safety limit.`);
-        err.statusCode = 413;
-        err.closeConnection = true;
-        req.resume();
-        reject(err);
+        chunks.length = 0;
+        rejectOversized(total, Number.isFinite(contentLength) ? contentLength : null);
         return;
       }
       chunks.push(chunk);
@@ -486,20 +537,10 @@ export async function startStudioServer(options = {}) {
       const safeMsg = redactSecrets(String(err?.message ?? 'Internal server error')).text || 'Internal server error';
       const extraHeaders = err?.closeConnection || status === 413 ? { Connection: 'close' } : {};
       sendJson(res, status, { error: safeMsg }, extraHeaders);
-      if (err?.closeConnection || status === 413) {
-        // Keep-alive is disabled via Connection: close; drain remaining upload briefly so Windows fetch/undici reads the 413 JSON cleanly without ECONNRESET
-        req.resume();
+      if (err?.forceDestroy) {
         res.once('finish', () => {
           const sock = req.socket;
-          if (!sock || sock.destroyed) return;
-          const timer = setTimeout(() => {
-            if (!sock.destroyed) sock.destroy();
-          }, 1500);
-          timer.unref?.();
-          req.once('end', () => {
-            clearTimeout(timer);
-            if (!sock.destroyed) sock.end();
-          });
+          if (sock && !sock.destroyed) sock.destroy();
         });
       }
     }

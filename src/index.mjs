@@ -4,6 +4,21 @@ export { redactSecrets, redactManuscript } from './core/redact.mjs';
 export { hasUnsafePathTraits, assertSafeRelativePath, resolveContainedPath, isZipSlipEntry } from './core/path-safety.mjs';
 export { loadRegistry, findVenue, listVenues, diffVenues, validateRegistry, DEFAULT_REGISTRY_ROOT } from './core/registry.mjs';
 export { matchVenuesForManuscript } from './core/venue-matcher.mjs';
+export {
+  SUPPORTED_INGEST_EXTENSIONS,
+  parseZipArchive,
+  parseTarArchive,
+  extractDocxText,
+  extractPdfText,
+  extractHtmlText,
+  extractRtfText,
+  extractIpynbContent,
+  flattenVirtualTexProject,
+  ingestManuscriptBuffer,
+  ingestMultipleBuffers,
+  ingestManuscriptPath,
+  isRichOrArchiveFilePath
+} from './core/ingest.mjs';
 export { stripLatexComments, maskVerbatimEnvironments, flattenLatexProject, analyzeLatexDocument, cleanLatexTitle, parseBibtex, checkMathAndEnvBalance, diagnoseLatexLog } from './tier0/latex-parser.mjs';
 export { runStatCheck, pValueFromT, pValueFromF, pValueFromR, pValueFromChi2, pValueFromZ } from './tier0/statcheck.mjs';
 export { scanCodeForLeakage, scanCodeStringForLeakage } from './tier0/code-leak-scan.mjs';

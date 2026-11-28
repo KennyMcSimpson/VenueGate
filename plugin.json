@@ -2,7 +2,7 @@
   "name": "venuegate",
   "displayName": "VenueGate",
   "description": "Zero-dependency academic Review Studio, $0 170-venue auto-matcher, Desk-Reject preflight, and blind multi-seat peer-review CLI calibrated to 170 verified CS conferences & journals.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "/venuegate launch the local Review Studio or auto-match the best CS venues for my manuscript",

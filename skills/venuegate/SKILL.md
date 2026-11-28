@@ -26,8 +26,8 @@ Never hardcode machine-specific paths. Locate the VenueGate CLI relative to this
    node "<pluginRoot>/bin/venuegate.mjs" studio --port 43925
    node "<pluginRoot>/bin/venuegate.mjs" match "<manuscript.tex>" [--kind all|conference|journal] [--top 6] [--json]
    ```
-   - Use `match` when the user drops a paper without knowing the best target conference or journal.
-   - Use `studio` when the user wants a calm visual browser workflow to drop a paper, pick/match a venue, check off revision items, and compare retargeting diffs.
+   - Use `match` when the user drops a paper (`.tex`, `.zip`, `.tar.gz`, `.pdf`, `.docx`, `.md`, `.ipynb`, `.html`, `.rtf`) without knowing the best target conference or journal.
+   - Use `studio` when the user wants a calm visual browser workflow to drop files or project archives, pick/match a venue, check off revision items, and compare retargeting diffs.
 
 1. **Always start at Tier 0 (`$0.00`, zero LLM tokens)**:
    ```bash

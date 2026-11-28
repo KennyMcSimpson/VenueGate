@@ -50,11 +50,22 @@ export function renderStudioHtml() {
     </div>
 
     <div class="card drop-card">
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop or select manuscript file">
-        <div class="drop-title">Drop a .tex, .md, or .txt manuscript here</div>
-        <div class="drop-sub">or click to browse from your computer — processed locally in memory</div>
-        <input type="file" id="file-input" class="sr-only" accept=".tex,.txt,.md,.latex" />
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop or select manuscript files or archives">
+        <div class="drop-title">Drop your paper, PDF, Word doc, or project archive (.zip / .tar.gz)</div>
+        <div class="drop-sub">Click to browse or drop multiple files together — unpacked 100% locally in memory</div>
+        <div class="format-pills" aria-label="Supported formats">
+          <span class="pill">.zip / .tar.gz</span>
+          <span class="pill">.pdf</span>
+          <span class="pill">.docx</span>
+          <span class="pill">.tex</span>
+          <span class="pill">.md / .txt</span>
+          <span class="pill">.ipynb</span>
+          <span class="pill">+.bib / .py / .log</span>
+        </div>
+        <input type="file" id="file-input" class="sr-only" multiple accept=".tex,.latex,.zip,.tar.gz,.tgz,.tar,.pdf,.docx,.md,.markdown,.txt,.rst,.html,.htm,.rtf,.ipynb,.bib,.log,.py,.r" />
       </div>
+
+      <div id="ingest-banner" class="ingest-banner hidden"></div>
 
       <div class="attach-row">
         <div class="attach-left">
@@ -66,8 +77,8 @@ export function renderStudioHtml() {
         <span id="paper-live-stats" class="mono-sm">0 words · ~0 pages</span>
       </div>
 
-      <label class="field-label" for="manuscript-input">Manuscript Source (LaTeX or Plain Text)</label>
-      <textarea id="manuscript-input" class="paper-textarea" rows="10" placeholder="Paste your LaTeX source, abstract + sections, or drop a file above..."></textarea>
+      <label class="field-label" for="manuscript-input">Manuscript Text (Auto-Extracted or Paste Directly)</label>
+      <textarea id="manuscript-input" class="paper-textarea" rows="10" placeholder="Drop a .zip / .tar.gz / .pdf / .docx / .tex / .md / .ipynb above, or paste your manuscript text here..."></textarea>
 
       <div class="samples-row">
         <span class="muted-sm">Try a realistic sample:</span>
@@ -171,7 +182,7 @@ export function renderStudioHtml() {
 
   <footer class="footer">
     <span>VenueGate Local Studio · Zero dependencies · Zero telemetry · 127.0.0.1 only</span>
-    <span class="mono-sm">v0.2.0</span>
+    <span class="mono-sm">v0.2.1</span>
   </footer>
 </div>
 
@@ -322,6 +333,34 @@ body {
 }
 .drop-title { font-weight: 700; font-size: 15.5px; margin-bottom: 4px; }
 .drop-sub { font-size: 13px; color: var(--muted); }
+.format-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.format-pills .pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.ingest-banner {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ingest-banner.warn { background: var(--warn-bg); color: var(--warn); }
 .attach-row {
   display: flex;
   justify-content: space-between;
@@ -663,6 +702,9 @@ export function renderStudioJs() {
     providers: {},
     bibContent: '',
     bibFilename: '',
+    logContent: '',
+    codeFiles: [],
+    ingestSummary: null,
     matchKind: 'all',
     matchResult: null,
     browseFilter: 'all',
@@ -769,6 +811,10 @@ export function renderStudioJs() {
         document.getElementById('manuscript-input').value = s.manuscript;
         state.bibContent = s.bibContent || '';
         state.bibFilename = s.bibContent ? 'sample-refs.bib' : '';
+        state.logContent = '';
+        state.codeFiles = [];
+        state.ingestSummary = null;
+        renderIngestBanner();
         updateBibUi();
         updatePaperStats();
         showToast('Loaded "' + s.label + '" (' + s.hint + '). Click "Auto-Match Best Venues ($0)" to continue.', false);
@@ -786,6 +832,102 @@ export function renderStudioJs() {
     } else {
       st.textContent = 'No bibliography attached';
       clr.classList.add('hidden');
+    }
+  }
+
+  function renderIngestBanner() {
+    var box = document.getElementById('ingest-banner');
+    clearEl(box);
+    var info = state.ingestSummary;
+    if (!info) {
+      box.className = 'ingest-banner hidden';
+      return;
+    }
+    var hasWarn = Array.isArray(info.warnings) && info.warnings.length > 0;
+    box.className = 'ingest-banner' + (hasWarn ? ' warn' : '');
+    var parts = [info.sourceFormat + ' · ' + info.entryFile];
+    if (info.pageCountOverride) parts.push(String(info.pageCountOverride) + ' exact pages');
+    if (info.counts && info.counts.bibFiles > 0) parts.push('+' + String(info.counts.bibFiles) + ' .bib');
+    if (info.counts && info.counts.codeFiles > 0) parts.push('+' + String(info.counts.codeFiles) + ' code file(s) ready for leakage scan');
+    if (info.counts && info.counts.logFiles > 0) parts.push('+' + String(info.counts.logFiles) + ' build .log');
+    box.appendChild(el('strong', '', 'Loaded: ' + parts.join(' · ')));
+    if (hasWarn) {
+      box.appendChild(el('span', 'mono-sm', info.warnings[0]));
+    }
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var res = String(reader.result || '');
+        var comma = res.indexOf(',');
+        resolve(comma !== -1 ? res.slice(comma + 1) : '');
+      };
+      reader.onerror = function () { reject(new Error('Failed to read "' + file.name + '"')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function ingestSelectedFiles(fileList) {
+    var arr = Array.prototype.slice.call(fileList || []);
+    if (!arr.length) return;
+    // If the user dropped ONLY a standalone .bib file while a manuscript already exists, attach it cleanly
+    if (arr.length === 1 && arr[0].name.toLowerCase().endsWith('.bib')) {
+      var bibReader = new FileReader();
+      bibReader.onload = function () {
+        state.bibContent = String(bibReader.result || '');
+        state.bibFilename = arr[0].name;
+        updateBibUi();
+        showToast('Attached bibliography "' + arr[0].name + '".', false);
+      };
+      bibReader.readAsText(arr[0]);
+      return;
+    }
+
+    var totalBytes = arr.reduce(function (acc, f) { return acc + (f.size || 0); }, 0);
+    if (totalBytes > 14 * 1024 * 1024) {
+      showToast('Uploaded files exceed the 14 MiB Studio limit. Remove heavy media/figures or upload the .tex/.pdf directly.', true);
+      return;
+    }
+
+    var dzTitle = document.querySelector('#dropzone .drop-title');
+    var prevTitle = dzTitle ? dzTitle.textContent : '';
+    if (dzTitle) dzTitle.textContent = 'Extracting ' + (arr.length === 1 ? arr[0].name : String(arr.length) + ' files') + '...';
+    hideToast();
+
+    try {
+      var payloadFiles = [];
+      for (var i = 0; i < arr.length; i += 1) {
+        var b64 = await readFileAsBase64(arr[i]);
+        payloadFiles.push({ name: arr[i].name, contentBase64: b64 });
+      }
+      var res = await apiJson('/api/ingest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ files: payloadFiles })
+      });
+      document.getElementById('manuscript-input').value = res.manuscript || '';
+      if (res.bibContent) {
+        state.bibContent = res.bibContent;
+        state.bibFilename = res.counts && res.counts.bibFiles > 1
+          ? String(res.counts.bibFiles) + ' .bib files from archive'
+          : 'extracted.bib';
+      } else {
+        state.bibContent = '';
+        state.bibFilename = '';
+      }
+      state.logContent = res.logContent || '';
+      state.codeFiles = Array.isArray(res.codeFiles) ? res.codeFiles : [];
+      state.ingestSummary = res;
+      renderIngestBanner();
+      updateBibUi();
+      updatePaperStats();
+      showToast('Extracted ' + res.sourceFormat + ' (' + res.entryFile + '). Click "Auto-Match Best Venues ($0)" or pick a target venue.', false);
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      if (dzTitle) dzTitle.textContent = prevTitle;
     }
   }
 
@@ -979,6 +1121,8 @@ export function renderStudioJs() {
         body: JSON.stringify({
           manuscript: manuscript,
           bibContent: state.bibContent,
+          logContent: state.logContent,
+          codeFiles: state.codeFiles,
           venueId: venueId,
           tier: document.getElementById('cfg-tier').value,
           model: modelSpec,
@@ -1476,24 +1620,19 @@ export function renderStudioJs() {
       });
     });
 
-    // Dropzone + file inputs
+    // Dropzone + multi-format file inputs (.zip, .tar.gz, .pdf, .docx, .tex, .md, .ipynb, etc.)
     var dz = document.getElementById('dropzone');
     var fi = document.getElementById('file-input');
-    var readMainFile = function (file) {
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        document.getElementById('manuscript-input').value = String(reader.result || '');
-        updatePaperStats();
-        showToast('Loaded "' + file.name + '". Choose "Auto-Match Best Venues ($0)" or pick a target venue.', false);
-      };
-      reader.readAsText(file);
-    };
     dz.addEventListener('click', function () { fi.click(); });
     dz.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fi.click(); }
     });
-    fi.addEventListener('change', function () { if (fi.files && fi.files[0]) readMainFile(fi.files[0]); });
+    fi.addEventListener('change', function () {
+      if (fi.files && fi.files.length) {
+        ingestSelectedFiles(fi.files);
+        fi.value = '';
+      }
+    });
     dz.addEventListener('dragover', function (ev) { ev.preventDefault(); dz.classList.add('drag-over'); });
     dz.addEventListener('dragleave', function () { dz.classList.remove('drag-over'); });
     dz.addEventListener('drop', function (ev) {
@@ -1501,22 +1640,7 @@ export function renderStudioJs() {
       dz.classList.remove('drag-over');
       var files = ev.dataTransfer && ev.dataTransfer.files;
       if (!files || !files.length) return;
-      for (var i = 0; i < files.length; i += 1) {
-        var f = files[i];
-        if (f.name.toLowerCase().endsWith('.bib')) {
-          (function (bibFile) {
-            var r = new FileReader();
-            r.onload = function () {
-              state.bibContent = String(r.result || '');
-              state.bibFilename = bibFile.name;
-              updateBibUi();
-            };
-            r.readAsText(bibFile);
-          })(f);
-        } else {
-          readMainFile(f);
-        }
-      }
+      ingestSelectedFiles(files);
     });
 
     var bibBtn = document.getElementById('bib-btn');

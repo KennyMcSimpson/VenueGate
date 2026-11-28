@@ -20,12 +20,25 @@ export function isUnsafeTexIncludePath(rawTarget) {
   if (typeof rawTarget !== 'string' || rawTarget.trim() === '') return true;
   const trimmed = rawTarget.trim();
   if (trimmed.startsWith('-') || trimmed.startsWith('&') || trimmed.startsWith('|')) return true;
+  if (trimmed.startsWith('/') || trimmed.startsWith('\\') || /^[A-Za-z]:/.test(trimmed) || path.isAbsolute(trimmed)) return true;
   if (hasUnsafePathTraits(trimmed)) return true;
   const parts = trimmed.replace(/\\/g, '/').split('/').filter(Boolean);
   for (const part of parts) {
     if (FORBIDDEN_TEX_FILENAMES.has(part.toLowerCase())) return true;
   }
   return false;
+}
+
+export function looksLikeLatex(source) {
+  const s = String(source ?? '');
+  return /\\(?:documentclass|begin\{document\}|usepackage|RequirePackage|begin\{abstract\}|(?:sub)*section\*?\s*\{|title\s*\{|cite[a-z]*\s*\{|bibliography\s*\{)/.test(s);
+}
+
+export function stripNonLatexMetaDirectives(source) {
+  return String(source ?? '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .replace(/^[ \t]*%[ \t]*venuegate:[a-z0-9_]+[ \t]*=[^\n]*$/gim, '');
 }
 
 function findUnescapedCommentStart(line) {
@@ -669,8 +682,9 @@ function stripLatexMarkupForWordCount(text) {
 }
 
 export function analyzeLatexDocument(rawSource, options = {}) {
-  const stripped = stripLatexComments(rawSource);
-  const masked = maskVerbatimEnvironments(stripped);
+  const isLatex = looksLikeLatex(rawSource);
+  const stripped = isLatex ? stripLatexComments(rawSource) : stripNonLatexMetaDirectives(rawSource);
+  const masked = isLatex ? maskVerbatimEnvironments(stripped) : stripped;
 
   const docClassCalls = extractBalancedMacroCalls(masked, ['documentclass']);
   const docClass = docClassCalls[0]
@@ -697,6 +711,36 @@ export function analyzeLatexDocument(rawSource, options = {}) {
     title: c.arg.replace(/\s+/g, ' ').trim(),
     index: c.index
   }));
+
+  // Fallback heading & title detection for Markdown, DOCX, PDF, HTML, and plain-text manuscripts
+  let fallbackTitle = '';
+  if (sections.length === 0) {
+    const mdHeadingRe = /^(#{1,3})\s+(.{2,140})$/gm;
+    let hm;
+    while ((hm = mdHeadingRe.exec(masked)) !== null) {
+      const hText = hm[2].replace(/\s*#+\s*$/, '').replace(/\s+/g, ' ').trim();
+      if (!fallbackTitle && hm[1].length === 1 && !/^(?:abstract|introduction|references)\b/i.test(hText)) {
+        fallbackTitle = hText;
+      } else {
+        sections.push({
+          level: hm[1].length === 1 ? 'section' : (hm[1].length === 2 ? 'subsection' : 'subsubsection'),
+          title: hText,
+          index: hm.index
+        });
+      }
+    }
+    if (sections.length === 0) {
+      const plainHeadingRe = /^(?:\d+(?:\.\d+)*\.?\s+)?(Abstract|Introduction|Related Work|Background|Method(?:s|ology)?|Approach|System Design|Experiments?|Evaluation|Results?|Discussion|Limitations?|Threats to Validity|Ethics(?:\s+(?:Statement|Considerations))?|Ethical Considerations|Broader Impact|Impact Statement|Data Availability|Open Science|Reproducibility|Conclusion(?:s)?|References|Acknowledgments?)\s*$/gim;
+      let pm;
+      while ((pm = plainHeadingRe.exec(masked)) !== null) {
+        sections.push({
+          level: 'section',
+          title: pm[1].replace(/\s+/g, ' ').trim(),
+          index: pm.index
+        });
+      }
+    }
+  }
 
   // Separate body vs preamble early so preamble macro definitions (\def\figref#1{\ref{#1}}) never trigger false broken refs
   const beginDocIdx = masked.indexOf('\\begin{document}');
@@ -743,7 +787,13 @@ export function analyzeLatexDocument(rawSource, options = {}) {
     : '';
 
   const abstractMatch = docBody.match(/\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}/);
-  const abstractText = abstractMatch ? stripLatexMarkupForWordCount(abstractMatch[1]) : '';
+  let abstractText = abstractMatch ? stripLatexMarkupForWordCount(abstractMatch[1]) : '';
+  if (!abstractText) {
+    const plainAbs = docBody.match(/(?:^|\n)(?:#{1,3}\s*)?Abstract\s*\n+([\s\S]{30,3000}?)(?=\n(?:#{1,3}\s+|\d+\.?\s+[A-Z]|Introduction\b|Keywords\b)|$)/i);
+    if (plainAbs) {
+      abstractText = plainAbs[1].replace(/\s+/g, ' ').trim();
+    }
+  }
   const abstractWords = abstractText ? abstractText.split(/\s+/).filter(Boolean).length : 0;
 
   const plainMain = stripLatexMarkupForWordCount(mainText);
@@ -823,8 +873,8 @@ export function analyzeLatexDocument(rawSource, options = {}) {
     docClass,
     packages,
     packageNames: [...new Set(packages.map((p) => p.name))],
-    title: titleCall ? cleanLatexTitle(titleCall.arg) : '',
-    titleRaw: titleCall ? titleCall.arg.replace(/\s+/g, ' ').trim() : '',
+    title: titleCall ? cleanLatexTitle(titleCall.arg) : fallbackTitle,
+    titleRaw: titleCall ? titleCall.arg.replace(/\s+/g, ' ').trim() : fallbackTitle,
     authorsRaw: authorCalls.map((c) => c.arg.replace(/\s+/g, ' ').trim()).filter(Boolean),
     sections,
     sectionTitlesLower: sections.map((s) => s.title.toLowerCase()),

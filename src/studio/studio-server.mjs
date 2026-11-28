@@ -2,9 +2,9 @@
 // Security invariants:
 // - Strictly binds to 127.0.0.1 (never 0.0.0.0)
 // - Enforces strict Host (exact bound port), Origin, Sec-Fetch-Site, and Content-Type validation
-// - Enforces strict 2 MiB JSON payload cap upfront & streaming (HTTP 413 + Connection: close)
+// - Enforces strict payload caps upfront & streaming (2 MiB for JSON routes; 20 MiB for /api/ingest binary upload)
 // - Strict CSP with ZERO 'unsafe-inline' (serves /app.css and /app.js separately)
-// - Zero server-side arbitrary filesystem reads (manuscript text comes only from browser payload)
+// - Zero server-side arbitrary filesystem reads (files come strictly from browser upload payload)
 // - Redacts any potential credentials via redactSecrets().text before returning error messages
 
 import fs from 'node:fs';
@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistry, findVenue, diffVenues } from '../core/registry.mjs';
 import { matchVenuesForManuscript } from '../core/venue-matcher.mjs';
+import { ingestMultipleBuffers, SUPPORTED_INGEST_EXTENSIONS } from '../core/ingest.mjs';
 import { redactSecrets } from '../core/redact.mjs';
 import { runTier0Preflight } from '../tier0/preflight.mjs';
 import { runCouncilReview } from '../council/engine.mjs';
@@ -22,8 +23,18 @@ import { renderStudioHtml, renderStudioCss, renderStudioJs } from './studio-ui.m
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOGO_PATH = path.resolve(__dirname, '..', '..', 'assets', 'logo.svg');
-const MAX_BODY_BYTES = 2 * 1024 * 1024; // 2 MiB hard request cap
+const MAX_BODY_BYTES = 2 * 1024 * 1024;          // 2 MiB cap for standard JSON API routes
+const MAX_INGEST_BODY_BYTES = 21 * 1024 * 1024;  // 21 MiB JSON cap (~15 MiB binary archive/PDF) for /api/ingest
+const MAX_DECODED_UPLOAD_BYTES = 16 * 1024 * 1024;
+const MAX_UPLOAD_FILES = 32;
+// Coordinated response budgets so any /api/ingest payload fits cleanly inside /api/match & /api/review 2 MiB JSON cap
+const MAX_INGESTED_MANUSCRIPT_CHARS = 1_100_000;
+const MAX_INGESTED_BIB_CHARS = 350_000;
+const MAX_INGESTED_LOG_CHARS = 120_000;
+const MAX_CODE_FILES_IN_REVIEW = 24;
+const MAX_CODE_BYTES_IN_REVIEW = 256 * 1024;
 const VALID_MODEL_RE = /^[a-zA-Z0-9._:/@-]{1,120}$/;
+const VALID_BASE64_RE = /^[A-Za-z0-9+/=\s]*$/;
 
 const BASE_SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -68,7 +79,7 @@ function isAllowedHost(hostHeader, actualPort) {
 }
 
 function isAllowedOrigin(originHeader, actualPort) {
-  if (!originHeader) return true; // Non-browser local callers (curl / tests) may omit Origin
+  if (!originHeader) return true;
   const allowed = new Set([
     `http://127.0.0.1:${actualPort}`,
     `http://localhost:${actualPort}`
@@ -86,11 +97,12 @@ function truncateEcho(val, maxLen = 64) {
   return s.length > maxLen ? `${s.slice(0, maxLen)}...` : s;
 }
 
-function readJsonBody(req) {
+function readJsonBody(req, maxBytes = MAX_BODY_BYTES) {
+  const limitLabel = `${Math.round(maxBytes / (1024 * 1024))} MiB`;
   return new Promise((resolve, reject) => {
     const contentLength = Number(req.headers['content-length']);
-    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-      const err = new Error('Request payload exceeds the 2 MiB safety limit.');
+    if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+      const err = new Error(`Request payload exceeds the ${limitLabel} safety limit.`);
       err.statusCode = 413;
       err.closeConnection = true;
       req.resume();
@@ -105,9 +117,9 @@ function readJsonBody(req) {
     req.on('data', (chunk) => {
       if (settled) return;
       total += chunk.length;
-      if (total > MAX_BODY_BYTES) {
+      if (total > maxBytes) {
         settled = true;
-        const err = new Error('Request payload exceeds the 2 MiB safety limit.');
+        const err = new Error(`Request payload exceeds the ${limitLabel} safety limit.`);
         err.statusCode = 413;
         err.closeConnection = true;
         req.resume();
@@ -145,6 +157,21 @@ function readJsonBody(req) {
       reject(err);
     });
   });
+}
+
+function sanitizeCodeFilesPayload(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const out = [];
+  let totalBytes = 0;
+  for (const item of rawList.slice(0, MAX_CODE_FILES_IN_REVIEW)) {
+    if (!item || typeof item.content !== 'string') continue;
+    const bytes = Buffer.byteLength(item.content, 'utf8');
+    if (totalBytes + bytes > MAX_CODE_BYTES_IN_REVIEW) break;
+    const safeName = String(item.filename ?? 'script.py').replace(/[\0\r\n]/g, '').slice(0, 180) || 'script.py';
+    out.push({ filename: safeName, content: item.content });
+    totalBytes += bytes;
+  }
+  return out;
 }
 
 function detectConfiguredProviders() {
@@ -241,14 +268,77 @@ export async function startStudioServer(options = {}) {
         return;
       }
 
-      // API: Venue catalog + samples + safe provider flags
+      // API: Venue catalog + samples + safe provider flags + supported formats
       if (method === 'GET' && pathname === '/api/venues') {
         sendJson(res, 200, {
           stats: registry.stats(),
           venues: compactVenues,
           samples: STUDIO_SAMPLES,
-          providers: detectConfiguredProviders()
+          providers: detectConfiguredProviders(),
+          supportedFormats: SUPPORTED_INGEST_EXTENSIONS
         });
+        return;
+      }
+
+      // API: Multi-format & Archive Ingest (.zip, .tar.gz, .pdf, .docx, .ipynb, .tex, .md, .html, .rtf, multi-file)
+      if (method === 'POST' && pathname === '/api/ingest') {
+        const body = await readJsonBody(req, MAX_INGEST_BODY_BYTES);
+        if (!Array.isArray(body.files) || body.files.length === 0) {
+          sendJson(res, 400, { error: 'Provide a non-empty "files" array with { name, contentBase64 } entries.' });
+          return;
+        }
+        if (body.files.length > MAX_UPLOAD_FILES) {
+          sendJson(res, 400, { error: `At most ${MAX_UPLOAD_FILES} files may be uploaded at once. Bundle larger projects into a single .zip or .tar.gz archive.` });
+          return;
+        }
+        const decodedFiles = [];
+        let totalDecodedBytes = 0;
+        for (const item of body.files) {
+          if (!item || typeof item.name !== 'string' || !item.name.trim() || item.name.length > 260 || item.name.includes('\0')) {
+            sendJson(res, 400, { error: 'Each uploaded file entry requires a valid filename.' });
+            return;
+          }
+          if (typeof item.contentBase64 !== 'string' || !VALID_BASE64_RE.test(item.contentBase64)) {
+            sendJson(res, 400, { error: `File "${truncateEcho(item.name)}" has missing or malformed base64 content.` });
+            return;
+          }
+          const buf = Buffer.from(item.contentBase64, 'base64');
+          totalDecodedBytes += buf.length;
+          if (totalDecodedBytes > MAX_DECODED_UPLOAD_BYTES) {
+            const err = new Error('Uploaded files exceed the 16 MiB decoded size limit.');
+            err.statusCode = 413;
+            err.closeConnection = true;
+            throw err;
+          }
+          decodedFiles.push({ filename: item.name.trim(), buffer: buf });
+        }
+
+        let ingested;
+        try {
+          ingested = ingestMultipleBuffers(decodedFiles);
+        } catch (parseErr) {
+          const err = new Error(parseErr?.message || 'Failed to parse uploaded manuscript or archive.');
+          err.statusCode = 400;
+          throw err;
+        }
+
+        if (ingested.manuscript.length > MAX_INGESTED_MANUSCRIPT_CHARS) {
+          ingested.manuscript = ingested.manuscript.slice(0, MAX_INGESTED_MANUSCRIPT_CHARS);
+          ingested.warnings.push('Extracted manuscript text exceeded 1.1M characters and was safely trimmed for Studio.');
+        }
+        if (ingested.bibContent.length > MAX_INGESTED_BIB_CHARS) {
+          ingested.bibContent = ingested.bibContent.slice(0, MAX_INGESTED_BIB_CHARS);
+          ingested.warnings.push('Extracted bibliography exceeded 350K characters and was safely trimmed for Studio.');
+        }
+        if (ingested.logContent.length > MAX_INGESTED_LOG_CHARS) {
+          ingested.logContent = ingested.logContent.slice(0, MAX_INGESTED_LOG_CHARS);
+          ingested.warnings.push('Extracted build log exceeded 120K characters and was safely trimmed for Studio.');
+        }
+        if (Array.isArray(ingested.codeFiles) && ingested.codeFiles.length > 0) {
+          ingested.codeFiles = sanitizeCodeFilesPayload(ingested.codeFiles);
+        }
+
+        sendJson(res, 200, ingested);
         return;
       }
 
@@ -302,6 +392,8 @@ export async function startStudioServer(options = {}) {
           return;
         }
         const bibContent = typeof body.bibContent === 'string' ? body.bibContent : '';
+        const logContent = typeof body.logContent === 'string' ? body.logContent : '';
+        const codeFiles = sanitizeCodeFilesPayload(body.codeFiles);
         const requestedTier = String(body.tier ?? 'standard').toLowerCase();
         const rawModel = body.model === undefined ? 'mock/deterministic' : String(body.model).trim();
         if (!VALID_MODEL_RE.test(rawModel)) {
@@ -323,7 +415,12 @@ export async function startStudioServer(options = {}) {
 
         let report;
         if (requestedTier === 'tier0') {
-          const tier0 = runTier0Preflight(manuscript, venue, { isFilePath: false, bibContent });
+          const tier0 = runTier0Preflight(manuscript, venue, {
+            isFilePath: false,
+            bibContent,
+            logContent,
+            codeFiles
+          });
           report = {
             runId: `vg-t0-${Date.now().toString(36)}`,
             status: 'COMPLETED',
@@ -344,6 +441,8 @@ export async function startStudioServer(options = {}) {
             options: {
               isFilePath: false,
               bibContent,
+              logContent,
+              codeFiles,
               tier,
               model: rawModel,
               maxBudgetUsd,
@@ -388,15 +487,19 @@ export async function startStudioServer(options = {}) {
       const extraHeaders = err?.closeConnection || status === 413 ? { Connection: 'close' } : {};
       sendJson(res, status, { error: safeMsg }, extraHeaders);
       if (err?.closeConnection || status === 413) {
-        // Gracefully FIN after flushing the 413 response so clients (fetch/undici & keep-alive agents) read the JSON body cleanly without ECONNRESET
+        // Keep-alive is disabled via Connection: close; drain remaining upload briefly so Windows fetch/undici reads the 413 JSON cleanly without ECONNRESET
+        req.resume();
         res.once('finish', () => {
           const sock = req.socket;
           if (!sock || sock.destroyed) return;
-          sock.end();
           const timer = setTimeout(() => {
             if (!sock.destroyed) sock.destroy();
-          }, 250);
+          }, 1500);
           timer.unref?.();
+          req.once('end', () => {
+            clearTimeout(timer);
+            if (!sock.destroyed) sock.end();
+          });
         });
       }
     }

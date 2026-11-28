@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-4--Gate%20Verified-2f6f4e?style=flat-square" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/version-0.2.0-1a1917?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-0.2.1-1a1917?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/venues-170%20Verified%20(162%20CS%20%2B%208%20CNS%2FMed)-b55939?style=flat-square" alt="Venues" />
   <img src="https://img.shields.io/badge/runtime-Node%20%3E%3D22%20%C2%B7%20Zero%20Deps-2f6f4e?style=flat-square" alt="Zero Dependencies" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5c5851?style=flat-square" alt="MIT License" /></a>
@@ -58,7 +58,8 @@ Zero dependencies. Zero background daemons. Zero API keys required to try the de
 node bin/venuegate.mjs studio
 
 # 1. Auto-match the best target conferences & journals across all 170 venues ($0.00)
-node bin/venuegate.mjs match main.tex --top 6
+#    Accepts .tex, Overleaf/arXiv .zip & .tar.gz, .pdf, .docx, .md, .ipynb, .html, .rtf
+node bin/venuegate.mjs match paper.zip --top 6
 
 # 2. Run an instant $0.00 zero-key demo review (4-tab editorial HTML report + SVG badge)
 node bin/venuegate.mjs demo --venue osdi --html report.html --badge readiness.svg

@@ -98,13 +98,13 @@ function printHelp() {
 
 Usage:
   venuegate studio [--port 43925] [--json]
-  venuegate match <manuscript.tex> [--kind all|conference|journal] [--top 6] [--bib <refs.bib>] [--json]
+  venuegate match <paper.tex|.zip|.tar.gz|.pdf|.docx|.md|.ipynb> [--kind all|conference|journal] [--top 6] [--bib <refs.bib>] [--json]
   venuegate list [--domain <d>] [--kind conference|journal] [--ccf A] [--tier S|A] [--query <q>] [--json]
   venuegate info <venue> [--json]
   venuegate diff <from-venue> <to-venue> [--json]
   venuegate diff --from <from-venue> --to <to-venue> [--json]
-  venuegate check <manuscript.tex> --venue <venue> [--bib <refs.bib>] [--log <build.log>] [--code <dir>] [--verify-citations] [--extension] [--json] [--html <out.html>] [--badge <out.svg>]
-  venuegate review <manuscript.tex> --venue <venue> [--tier fast|standard|deep|delta] [--model <provider/model>] [--weak-model <provider/model>] [--max-budget-usd <n>] [--daily-cap-usd <n>] [--dry-run] [--revision-of <sha>] [--allow-recheck] [--force-past-tier0] [--confirm-non-confidential] [--html <out.html>] [--badge <out.svg>] [--json]
+  venuegate check <paper.tex|.zip|.tar.gz|.pdf|.docx|.md|.ipynb> --venue <venue> [--bib <refs.bib>] [--log <build.log>] [--code <dir>] [--verify-citations] [--extension] [--json] [--html <out.html>] [--badge <out.svg>]
+  venuegate review <paper.tex|.zip|.tar.gz|.pdf|.docx|.md|.ipynb> --venue <venue> [--tier fast|standard|deep|delta] [--model <provider/model>] [--weak-model <provider/model>] [--max-budget-usd <n>] [--daily-cap-usd <n>] [--dry-run] [--revision-of <sha>] [--allow-recheck] [--force-past-tier0] [--confirm-non-confidential] [--html <out.html>] [--badge <out.svg>] [--json]
   venuegate demo [--venue <venue>] [--html <out.html>] [--json]
   venuegate sync [--online] [--json]
   venuegate doctor [--json]

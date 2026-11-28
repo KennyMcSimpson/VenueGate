@@ -2,6 +2,12 @@
 
 All notable changes to VenueGate are documented in this file.
 
+## [0.2.1] - 2026-11-29
+
+### Added
+- **Zero-Dependency Multi-Format & Archive Ingestion (`src/core/ingest.mjs`, Studio `POST /api/ingest`)**: drop or pass Overleaf/arXiv `.zip` & `.tar.gz`/`.tgz`/`.tar` bundles (auto-detects root `.tex`, flattens `\input`/`\include` in memory, extracts `.bib`, `.log`, and runs static data-leakage scanning on bundled `.py`/`.r`/`.ipynb` code), compiled `.pdf` (exact page count + ToUnicode CMap & `/FlateDecode` extraction), Word `.docx`, Jupyter `.ipynb`, `.html`, `.rtf`, `.md`, `.txt`, or multiple files together — protected by Zip-Slip rejection and `node:zlib` `maxOutputLength` Zip-Bomb caps.
+- **Non-LaTeX Section & Abstract Anchoring**: `analyzeLatexDocument` and `buildFrozenDossier` now detect Markdown, DOCX, and PDF section headings and abstracts so mandatory section checks and `[SEC:...]` reviewer anchors work natively across all formats.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

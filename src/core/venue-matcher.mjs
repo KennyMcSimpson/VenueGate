@@ -12,6 +12,7 @@ import { runTier0Preflight } from '../tier0/preflight.mjs';
 import { runStatCheck } from '../tier0/statcheck.mjs';
 import { redactSecrets } from './redact.mjs';
 import { resolveContainedPath } from './path-safety.mjs';
+import { ingestManuscriptPath, isRichOrArchiveFilePath } from './ingest.mjs';
 
 const TOPIC_CLUSTERS = [
   {
@@ -615,24 +616,30 @@ export function matchVenuesForManuscript(input, registry, options = {}) {
 
   if (options.isFilePath) {
     const absPath = path.resolve(input);
-    const dir = path.dirname(absPath);
-    const flat = flattenLatexProject(absPath, options.projectRoot ?? dir);
-    rawSource = flat.rawSource ?? flat.source;
-    if (!bibContent) {
-      const parsedTmp = analyzeLatexDocument(rawSource);
-      for (const bf of parsedTmp.bibFiles) {
-        if (isUnsafeTexIncludePath(bf)) continue;
-        const cand = bf.endsWith('.bib') ? bf : `${bf}.bib`;
-        for (const base of [flat.rootDir, dir]) {
-          try {
-            const relFromRoot = path.relative(flat.rootDir, path.resolve(base, cand));
-            const fullBib = resolveContainedPath(flat.rootDir, relFromRoot);
-            if (fs.existsSync(fullBib) && fs.statSync(fullBib).isFile()) {
-              bibContent += '\n' + fs.readFileSync(fullBib, 'utf8');
-              break;
+    if (isRichOrArchiveFilePath(absPath)) {
+      const ingested = ingestManuscriptPath(absPath);
+      rawSource = ingested.manuscript;
+      if (!bibContent && ingested.bibContent) bibContent = ingested.bibContent;
+    } else {
+      const dir = path.dirname(absPath);
+      const flat = flattenLatexProject(absPath, options.projectRoot ?? dir);
+      rawSource = flat.rawSource ?? flat.source;
+      if (!bibContent) {
+        const parsedTmp = analyzeLatexDocument(rawSource);
+        for (const bf of parsedTmp.bibFiles) {
+          if (isUnsafeTexIncludePath(bf)) continue;
+          const cand = bf.endsWith('.bib') ? bf : `${bf}.bib`;
+          for (const base of [flat.rootDir, dir]) {
+            try {
+              const relFromRoot = path.relative(flat.rootDir, path.resolve(base, cand));
+              const fullBib = resolveContainedPath(flat.rootDir, relFromRoot);
+              if (fs.existsSync(fullBib) && fs.statSync(fullBib).isFile()) {
+                bibContent += '\n' + fs.readFileSync(fullBib, 'utf8');
+                break;
+              }
+            } catch {
+              // Skip unsafe or missing bibliography candidate
             }
-          } catch {
-            // Skip unsafe or missing bibliography candidate
           }
         }
       }

@@ -9,6 +9,7 @@ import { scanCodeForLeakage, scanCodeStringForLeakage } from './code-leak-scan.m
 import { auditCitationsOffline } from './citation-audit.mjs';
 import { redactSecrets } from '../core/redact.mjs';
 import { resolveContainedPath } from '../core/path-safety.mjs';
+import { ingestManuscriptPath, isRichOrArchiveFilePath } from '../core/ingest.mjs';
 
 const KNOWN_ANON_STYLE_PKG_RE = /^(?:neurips|icml|iclr|cvpr|iccv|eccv|acl|emnlp|naacl|eacl|coling|arr|aaai|ijcai|siggraph|acmart|usenix|ieeeconf|chi|uist|cscw|kdd|www|sigir|sigmod|vldb|miccai|corl|rss|wacv|bmvc)/i;
 
@@ -59,46 +60,74 @@ export function runTier0Preflight(input, venue, options = {}) {
 
   let rawSource = '';
   let bibContent = options.bibContent ?? '';
+  let logContent = options.logContent ?? '';
   let flattenedMeta = null;
   let codeScanResult = { scannedFiles: 0, findings: [] };
   const bibSecurityWarnings = [];
+  const ingestWarnings = Array.isArray(options.ingestWarnings) ? [...options.ingestWarnings] : [];
+
+  const scanExtraCodeFiles = (filesList) => {
+    if (!Array.isArray(filesList)) return;
+    for (const cf of filesList) {
+      if (!cf || typeof cf.content !== 'string' || !cf.content.trim()) continue;
+      const single = scanCodeStringForLeakage(cf.content, cf.filename ?? 'script.py');
+      codeScanResult.scannedFiles += single.scannedFiles;
+      codeScanResult.findings.push(...single.findings);
+    }
+  };
 
   if (options.isFilePath) {
     const absPath = path.resolve(input);
-    const dir = path.dirname(absPath);
-    const flat = flattenLatexProject(absPath, options.projectRoot ?? dir);
-    rawSource = flat.rawSource ?? flat.source;
-    flattenedMeta = flat;
-    if (!bibContent) {
-      const parsedTmp = analyzeLatexDocument(rawSource);
-      for (const bf of parsedTmp.bibFiles) {
-        if (isUnsafeTexIncludePath(bf)) {
-          bibSecurityWarnings.push(`Blocked unsafe \\bibliography target: ${bf}`);
-          continue;
-        }
-        const cand = bf.endsWith('.bib') ? bf : `${bf}.bib`;
-        let loaded = false;
-        let rejected = false;
-        for (const base of [flat.rootDir, dir]) {
-          try {
-            const relFromRoot = path.relative(flat.rootDir, path.resolve(base, cand));
-            const fullBib = resolveContainedPath(flat.rootDir, relFromRoot);
-            if (fs.existsSync(fullBib) && fs.statSync(fullBib).isFile()) {
-              bibContent += '\n' + fs.readFileSync(fullBib, 'utf8');
-              loaded = true;
-              break;
+    if (isRichOrArchiveFilePath(absPath)) {
+      const ingested = ingestManuscriptPath(absPath);
+      rawSource = ingested.manuscript;
+      if (!bibContent && ingested.bibContent) bibContent = ingested.bibContent;
+      if (!logContent && ingested.logContent) logContent = ingested.logContent;
+      ingestWarnings.push(...ingested.warnings);
+      scanExtraCodeFiles(ingested.codeFiles);
+      if (options.codeDir) {
+        const dirRes = scanCodeForLeakage(options.codeDir);
+        codeScanResult.scannedFiles += dirRes.scannedFiles;
+        codeScanResult.findings.push(...dirRes.findings);
+      }
+      scanExtraCodeFiles(options.codeFiles);
+    } else {
+      const dir = path.dirname(absPath);
+      const flat = flattenLatexProject(absPath, options.projectRoot ?? dir);
+      rawSource = flat.rawSource ?? flat.source;
+      flattenedMeta = flat;
+      if (!bibContent) {
+        const parsedTmp = analyzeLatexDocument(rawSource);
+        for (const bf of parsedTmp.bibFiles) {
+          if (isUnsafeTexIncludePath(bf)) {
+            bibSecurityWarnings.push(`Blocked unsafe \\bibliography target: ${bf}`);
+            continue;
+          }
+          const cand = bf.endsWith('.bib') ? bf : `${bf}.bib`;
+          let loaded = false;
+          let rejected = false;
+          for (const base of [flat.rootDir, dir]) {
+            try {
+              const relFromRoot = path.relative(flat.rootDir, path.resolve(base, cand));
+              const fullBib = resolveContainedPath(flat.rootDir, relFromRoot);
+              if (fs.existsSync(fullBib) && fs.statSync(fullBib).isFile()) {
+                bibContent += '\n' + fs.readFileSync(fullBib, 'utf8');
+                loaded = true;
+                break;
+              }
+            } catch {
+              rejected = true;
             }
-          } catch {
-            rejected = true;
+          }
+          if (!loaded && rejected) {
+            bibSecurityWarnings.push(`Blocked unsafe \\bibliography target escaping workspace root: ${bf}`);
           }
         }
-        if (!loaded && rejected) {
-          bibSecurityWarnings.push(`Blocked unsafe \\bibliography target escaping workspace root: ${bf}`);
-        }
       }
-    }
-    if (options.codeDir) {
-      codeScanResult = scanCodeForLeakage(options.codeDir);
+      if (options.codeDir) {
+        codeScanResult = scanCodeForLeakage(options.codeDir);
+      }
+      scanExtraCodeFiles(options.codeFiles);
     }
   } else {
     rawSource = String(input ?? '');
@@ -107,6 +136,7 @@ export function runTier0Preflight(input, venue, options = {}) {
     } else if (options.codeDir) {
       codeScanResult = scanCodeForLeakage(options.codeDir);
     }
+    scanExtraCodeFiles(options.codeFiles);
   }
 
   const pre = options._precomputed ?? null;
@@ -123,6 +153,9 @@ export function runTier0Preflight(input, venue, options = {}) {
   }
   for (const bw of bibSecurityWarnings) {
     add('latex_structure', 'WARNING', 'TEX_INCLUDE_WARNING', bw);
+  }
+  for (const iw of ingestWarnings) {
+    add('archive_ingest', 'WARNING', 'ARCHIVE_INGEST_WARNING', iw);
   }
 
   const hg = venue.hard_gates ?? {};
@@ -395,8 +428,8 @@ export function runTier0Preflight(input, venue, options = {}) {
   }
 
   // 10. Optional Compile Log Diagnostics + Conference-to-Journal Extension Check
-  if (options.logContent) {
-    const logDiags = diagnoseLatexLog(options.logContent);
+  if (logContent) {
+    const logDiags = diagnoseLatexLog(logContent);
     for (const ld of logDiags.filter((d) => d.severity === 'error').slice(0, 5)) {
       add('compile_log', 'BLOCKER', 'LATEX_COMPILE_ERROR', `${ld.file ?? 'log'}:${ld.line ?? '?'} ${ld.message}`);
     }

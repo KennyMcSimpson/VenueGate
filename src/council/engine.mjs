@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { runTier0Preflight } from '../tier0/preflight.mjs';
 import { flattenLatexProject } from '../tier0/latex-parser.mjs';
+import { ingestManuscriptPath, isRichOrArchiveFilePath } from '../core/ingest.mjs';
 import { buildFrozenDossier, verifyDossierEnvelope } from './dossier.mjs';
 import { aggregateCouncilDecision, validateSeatBallot } from './math-gate.mjs';
 import {
@@ -190,22 +191,39 @@ export async function runCouncilReview({ manuscript, venue, options = {} }) {
   const weakModel = options.weakModel ?? strongModel;
   const routing = choosePoolRouting(strongModel, weakModel);
 
-  // Read and expand real manuscript contents when a file path is provided (never hash or send the filename string)
+  // Read and expand real manuscript contents when a file path is provided (supports .tex, .zip, .tar.gz, .pdf, .docx, .md, .ipynb, etc.)
   let manuscriptText = String(manuscript ?? '');
+  let extraBib = options.bibContent ?? '';
+  let extraLog = options.logContent ?? '';
+  let extraCodeFiles = Array.isArray(options.codeFiles) ? [...options.codeFiles] : [];
+  let extraIngestWarnings = Array.isArray(options.ingestWarnings) ? [...options.ingestWarnings] : [];
+  let ingestedArchive = false;
   if (options.isFilePath) {
     const absPath = path.resolve(manuscript);
-    const flat = flattenLatexProject(absPath, options.projectRoot ?? path.dirname(absPath));
-    manuscriptText = flat.rawSource ?? flat.source;
+    if (isRichOrArchiveFilePath(absPath)) {
+      const ingested = ingestManuscriptPath(absPath);
+      manuscriptText = ingested.manuscript;
+      if (!extraBib && ingested.bibContent) extraBib = ingested.bibContent;
+      if (!extraLog && ingested.logContent) extraLog = ingested.logContent;
+      if (ingested.codeFiles.length > 0) extraCodeFiles = [...extraCodeFiles, ...ingested.codeFiles];
+      if (ingested.warnings.length > 0) extraIngestWarnings = [...extraIngestWarnings, ...ingested.warnings];
+      ingestedArchive = true;
+    } else {
+      const flat = flattenLatexProject(absPath, options.projectRoot ?? path.dirname(absPath));
+      manuscriptText = flat.rawSource ?? flat.source;
+    }
   }
 
   // Step 1: Tier-0 $0 deterministic preflight
-  const tier0 = options.tier0Report ?? runTier0Preflight(manuscript, venue, {
-    isFilePath: options.isFilePath,
+  const tier0 = options.tier0Report ?? runTier0Preflight(ingestedArchive ? manuscriptText : manuscript, venue, {
+    isFilePath: ingestedArchive ? false : options.isFilePath,
     projectRoot: options.projectRoot,
-    bibContent: options.bibContent,
+    bibContent: extraBib,
     codeDir: options.codeDir,
     codeContent: options.codeContent,
-    logContent: options.logContent,
+    codeFiles: extraCodeFiles,
+    ingestWarnings: extraIngestWarnings,
+    logContent: extraLog,
     isConferenceExtension: options.isConferenceExtension
   });
 
@@ -235,8 +253,8 @@ export async function runCouncilReview({ manuscript, venue, options = {} }) {
     maxChars: options.maxDossierChars,
     redactTerms: options.redactTerms,
     redactAffiliations: options.redactAffiliations,
-    hasBibliography: Boolean(options.bibContent || (tier0.parsedMetrics?.bibEntryCount > 0)),
-    hasCode: Boolean(options.codeDir || options.codeContent),
+    hasBibliography: Boolean(extraBib || (tier0.parsedMetrics?.bibEntryCount > 0)),
+    hasCode: Boolean(options.codeDir || options.codeContent || extraCodeFiles.length > 0),
     requireFullPackage: Boolean(options.requireFullPackage)
   });
 

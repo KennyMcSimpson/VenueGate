@@ -4,7 +4,7 @@
 
 import crypto from 'node:crypto';
 import { redactManuscript } from '../core/redact.mjs';
-import { analyzeLatexDocument, stripLatexComments } from '../tier0/latex-parser.mjs';
+import { analyzeLatexDocument, looksLikeLatex, stripLatexComments, stripNonLatexMetaDirectives } from '../tier0/latex-parser.mjs';
 
 export const FACT_PRIORITY_CHAIN = [
   'raw_data',
@@ -23,7 +23,9 @@ function sanitizePreExistingEnvelopes(text) {
 }
 
 function buildAnchoredExcerpts(rawSource, maxChars) {
-  const commentStripped = stripLatexComments(rawSource);
+  const commentStripped = looksLikeLatex(rawSource)
+    ? stripLatexComments(rawSource)
+    : stripNonLatexMetaDirectives(rawSource);
   const clean = sanitizePreExistingEnvelopes(commentStripped);
   const parsed = analyzeLatexDocument(clean);
 
@@ -43,6 +45,17 @@ function buildAnchoredExcerpts(rawSource, maxChars) {
   let m;
   while ((m = secRe.exec(body)) !== null) {
     secMatches.push({ title: m[1].replace(/\s+/g, ' ').trim(), index: m.index, end: secRe.lastIndex });
+  }
+
+  // Support Markdown / DOCX / PDF headings when no LaTeX \section{} markers exist
+  if (secMatches.length === 0) {
+    const mdSecRe = /^#{1,2}\s+(.{2,140})$/gm;
+    let mm;
+    while ((mm = mdSecRe.exec(body)) !== null) {
+      const hTitle = mm[1].replace(/\s*#+\s*$/, '').replace(/\s+/g, ' ').trim();
+      if (parsed.title && hTitle === parsed.title && secMatches.length === 0) continue;
+      secMatches.push({ title: hTitle, index: mm.index, end: mdSecRe.lastIndex });
+    }
   }
 
   if (secMatches.length === 0) {

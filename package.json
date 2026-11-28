@@ -1,6 +1,6 @@
 {
   "name": "venuegate",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency local Review Studio, $0 170-venue auto-matcher, deterministic Desk-Reject preflight, cross-venue retargeting diff, and blind multi-seat peer-review engine calibrated to NeurIPS, ICLR, CVPR, ACL, OSDI, S&P, ICSE, CHI, IEEE TPAMI & more.",
   "type": "module",
   "license": "MIT",
@@ -15,6 +15,7 @@
     ".": "./src/index.mjs",
     "./registry": "./src/core/registry.mjs",
     "./matcher": "./src/core/venue-matcher.mjs",
+    "./ingest": "./src/core/ingest.mjs",
     "./tier0": "./src/tier0/preflight.mjs",
     "./council": "./src/council/engine.mjs",
     "./math-gate": "./src/council/math-gate.mjs",

@@ -7,6 +7,7 @@ import {
   loadRegistry,
   findVenue,
   runTier0Preflight,
+  analyzeLatexDocument,
   stripLatexComments,
   parseBibtex,
   checkMathAndEnvBalance,
@@ -281,5 +282,28 @@ ${'Detailed supplementary theorem proof text '.repeat(220)}
       fetch: async () => ({ ok: true, json: async () => ({ results: [{ title: '---', doi: null }] }) })
     });
     assert.equal(onlineMock.results[0].status, 'mismatch');
+
+    // Real-paper regression: inline formatting macros (\textit/\textbf/\texttt/\textcolor) preserve prose in abstract/body,
+    // and preamble/body macro parameter placeholders (\def\figref#1{\ref{#1}}) never trigger false BROKEN_CROSS_REFERENCE
+    const macroHeavyTex = `\\documentclass[anonymous]{article}
+\\def\\figref#1{Figure~\\ref{#1}}
+\\def\\quadfigref#1#2#3#4{Figures~\\ref{#1}, \\ref{#2}, \\ref{#3}, and \\ref{#4}}
+\\newcommand{\\myterm}[1]{\\textbf{#1}}
+\\begin{document}
+\\begin{abstract}
+We take inspiration from \\textit{conceptual role semantics} (e.g., \\texttt{apple}, \\texttt{bird}) and discover \\textbf{in-context representations} using \\textcolor{blue}{highlighted terms} and \\myterm{custom prose}.
+\\end{abstract}
+\\section{Intro}\\label{sec:intro}
+See Section~\\ref{sec:intro} and \\ref{sec:missing_real}.
+\\newcommand{\\inbodyref}[1]{\\ref{#1}}
+\\end{document}`;
+    const parsedMacros = analyzeLatexDocument(macroHeavyTex);
+    assert.ok(parsedMacros.abstractText.includes('conceptual role semantics'));
+    assert.ok(parsedMacros.abstractText.includes('apple'));
+    assert.ok(parsedMacros.abstractText.includes('in-context representations'));
+    assert.ok(parsedMacros.abstractText.includes('highlighted terms'));
+    assert.ok(parsedMacros.abstractText.includes('custom prose'));
+    assert.ok(!parsedMacros.abstractText.includes('blue'));
+    assert.deepEqual(parsedMacros.brokenRefs, ['sec:missing_real']);
   });
 });

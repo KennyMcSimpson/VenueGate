@@ -548,12 +548,19 @@ export function diagnoseLatexLog(logText) {
 }
 
 function stripLatexMarkupForWordCount(text) {
-  return text
+  let out = String(text ?? '')
     .replace(/\\begin\{(?:equation|align|gather|thebibliography)\*?\}[\s\S]*?\\end\{(?:equation|align|gather|thebibliography)\*?\}/g, ' ')
-    .replace(/\\[A-Za-z@]+\*?(?:\[[^\]]*\])?(?:\{[^{}]*\})?/g, ' ')
+    // Unwrap two-argument text-bearing macros before stripping general commands
+    .replace(/\\(?:textcolor|href)\*?(?:\[[^\]]*\])?\{[^{}]*\}\{([^{}]*)\}/g, ' $1 ')
+    // Remove structural/non-prose macros together with their metadata brace arguments
+    .replace(/\\(?:cite[a-z]*|ref|eqref|autoref|cref|Cref|pageref|label|bibliography|bibliographystyle|usepackage|RequirePackage|documentclass|includegraphics|vspace|hspace|setlength|addtolength|pagestyle|thispagestyle|color|hypersetup|begin|end)\*?(?:\[[^\]]*\])?\{[^{}]*\}/g, ' ');
+  // Strip remaining command tokens (e.g. \textit, \textbf, \texttt, \emph, custom text macros) while PRESERVING brace-enclosed prose
+  out = out
+    .replace(/\\[A-Za-z@]+\*?(?:\[[^\]]*\])?/g, ' ')
     .replace(/[{}~\\$]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+  return out;
 }
 
 export function analyzeLatexDocument(rawSource, options = {}) {
@@ -586,17 +593,25 @@ export function analyzeLatexDocument(rawSource, options = {}) {
     index: c.index
   }));
 
-  const labelCalls = extractBalancedMacroCalls(masked, ['label']);
-  const refCalls = extractBalancedMacroCalls(masked, ['ref', 'eqref', 'autoref', 'cref', 'Cref', 'pageref']);
-  const citeCalls = extractBalancedMacroCalls(masked, ['cite', 'citep', 'citet', 'citealp', 'citeauthor', 'autocite', 'parencite', 'textcite']);
+  // Separate body vs preamble early so preamble macro definitions (\def\figref#1{\ref{#1}}) never trigger false broken refs
+  const beginDocIdx = masked.indexOf('\\begin{document}');
+  const endDocIdx = masked.indexOf('\\end{document}');
+  const docBody = beginDocIdx !== -1
+    ? masked.slice(beginDocIdx + '\\begin{document}'.length, endDocIdx !== -1 ? endDocIdx : masked.length)
+    : masked;
+
+  const labelCalls = extractBalancedMacroCalls(docBody, ['label']);
+  const refCalls = extractBalancedMacroCalls(docBody, ['ref', 'eqref', 'autoref', 'cref', 'Cref', 'pageref']);
+  const citeCalls = extractBalancedMacroCalls(docBody, ['cite', 'citep', 'citet', 'citealp', 'citeauthor', 'autocite', 'parencite', 'textcite']);
   const urlCalls = extractBalancedMacroCalls(masked, ['url', 'href']);
   const bibCalls = extractBalancedMacroCalls(masked, ['bibliography', 'addbibresource']);
 
-  const labels = new Set(labelCalls.map((c) => c.arg.trim()).filter(Boolean));
-  const refs = refCalls.flatMap((c) => c.arg.split(',').map((s) => s.trim()).filter(Boolean));
+  const isMacroParam = (s) => /#\d/.test(s);
+  const labels = new Set(labelCalls.map((c) => c.arg.trim()).filter((s) => s && !isMacroParam(s)));
+  const refs = refCalls.flatMap((c) => c.arg.split(',').map((s) => s.trim()).filter((s) => s && !isMacroParam(s)));
   const brokenRefs = [...new Set(refs.filter((r) => !labels.has(r)))];
 
-  const citations = [...new Set(citeCalls.flatMap((c) => c.arg.split(',').map((s) => s.trim()).filter(Boolean)))];
+  const citations = [...new Set(citeCalls.flatMap((c) => c.arg.split(',').map((s) => s.trim()).filter((s) => s && !isMacroParam(s))))];
 
   // Extract raw URLs both inside \url/\href and bare in non-verbatim text
   const urls = new Set(urlCalls.map((c) => c.arg.trim()).filter(Boolean));
@@ -605,13 +620,6 @@ export function analyzeLatexDocument(rawSource, options = {}) {
   while ((um = bareUrlRe.exec(masked)) !== null) {
     urls.add(um[0].replace(/[.,;]+$/, ''));
   }
-
-  // Separate body vs references vs appendix
-  const beginDocIdx = masked.indexOf('\\begin{document}');
-  const endDocIdx = masked.indexOf('\\end{document}');
-  const docBody = beginDocIdx !== -1
-    ? masked.slice(beginDocIdx + '\\begin{document}'.length, endDocIdx !== -1 ? endDocIdx : masked.length)
-    : masked;
 
   const bibStartMatch = docBody.match(/\\(?:bibliography\{|printbibliography|begin\{thebibliography\})/);
   const appendixMatch = docBody.match(/\\appendix\b|\\section\*?\{\s*Appendix\b/i);

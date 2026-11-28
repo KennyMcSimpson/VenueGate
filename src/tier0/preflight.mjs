@@ -109,7 +109,8 @@ export function runTier0Preflight(input, venue, options = {}) {
     }
   }
 
-  const parsed = analyzeLatexDocument(rawSource);
+  const pre = options._precomputed ?? null;
+  const parsed = pre?.parsed ?? analyzeLatexDocument(rawSource);
   const findings = [];
   const add = (check, severity, code, message, evidence = null) => {
     findings.push({ check, severity, code, message, evidence });
@@ -320,7 +321,7 @@ export function runTier0Preflight(input, venue, options = {}) {
   }
 
   // 5. Citations, References & Broken Cross-Refs
-  const citeAudit = auditCitationsOffline(parsed, bibContent, venue);
+  const citeAudit = auditCitationsOffline(parsed, bibContent, venue, pre?.bibEntries ?? null);
   for (const ci of citeAudit.issues) {
     add('citations', ci.severity, ci.code, ci.message);
   }
@@ -364,7 +365,7 @@ export function runTier0Preflight(input, venue, options = {}) {
       `Found ${placeholderHits.length} residual placeholder token(s) (e.g., "${placeholderHits[0]}").`
     );
   }
-  const secretCheck = redactSecrets(rawSource);
+  const secretCheck = pre?.secretCheck ?? redactSecrets(rawSource);
   if (secretCheck.count > 0) {
     add(
       'manuscript_hygiene',
@@ -375,7 +376,7 @@ export function runTier0Preflight(input, venue, options = {}) {
   }
 
   // 8. Statistical Consistency Re-computation (statcheck)
-  const statResult = runStatCheck(parsed.strippedSource);
+  const statResult = pre?.statResult ?? runStatCheck(parsed.strippedSource);
   for (const sf of statResult.findings) {
     if (!sf.consistent) {
       add(

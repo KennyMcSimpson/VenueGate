@@ -547,6 +547,111 @@ export function diagnoseLatexLog(logText) {
   return diagnostics;
 }
 
+function skipBalancedGroup(text, pos, openCh, closeCh) {
+  if (pos >= text.length || text[pos] !== openCh) return -1;
+  let depth = 0;
+  let i = pos;
+  while (i < text.length) {
+    if (text[i] === '\\') {
+      i += 2;
+      continue;
+    }
+    if (text[i] === openCh) depth += 1;
+    else if (text[i] === closeCh) {
+      depth -= 1;
+      if (depth === 0) return i + 1;
+    }
+    i += 1;
+  }
+  return -1;
+}
+
+function rewriteBalancedMacros(input, macroSet, argCount, keepArgIdx) {
+  let out = '';
+  let i = 0;
+  const len = input.length;
+  let unclosedBracket = false;
+  let unclosedBrace = false;
+
+  while (i < len) {
+    if (input[i] === '\\') {
+      let j = i + 1;
+      while (j < len && /[A-Za-z@]/.test(input[j])) j += 1;
+      const name = input.slice(i + 1, j);
+      if (macroSet.has(name)) {
+        let pos = j;
+        if (input[pos] === '*') pos += 1;
+        while (pos < len) {
+          while (pos < len && /\s/.test(input[pos])) pos += 1;
+          if (input[pos] !== '[') break;
+          if (unclosedBracket) break;
+          const nextPos = skipBalancedGroup(input, pos, '[', ']');
+          if (nextPos === -1) {
+            unclosedBracket = true;
+            break;
+          }
+          pos = nextPos;
+        }
+        const args = [];
+        let ok = !unclosedBrace;
+        for (let a = 0; ok && a < argCount; a += 1) {
+          while (pos < len && /\s/.test(input[pos])) pos += 1;
+          if (input[pos] !== '{') {
+            ok = false;
+            break;
+          }
+          const argEnd = skipBalancedGroup(input, pos, '{', '}');
+          if (argEnd === -1) {
+            unclosedBrace = true;
+            ok = false;
+            break;
+          }
+          args.push(input.slice(pos + 1, argEnd - 1));
+          pos = argEnd;
+        }
+        if (ok) {
+          // Non-recursive unwrap: outer bounded pass loop expands nested macros safely in O(1) stack depth
+          if (keepArgIdx >= 0 && keepArgIdx < args.length) {
+            out += ' ' + args[keepArgIdx] + ' ';
+          } else {
+            out += ' ';
+          }
+          i = pos;
+          continue;
+        }
+      }
+    }
+    out += input[i];
+    i += 1;
+  }
+  return out;
+}
+
+const TITLE_DROP_1ARG_MACROS = new Set(['thanks', 'footnote', 'footnotemark', 'label', 'vspace', 'hspace']);
+const TITLE_UNWRAP_2ARG_MACROS = new Set(['textcolor', 'href', 'texorpdfstring']);
+const MAX_TITLE_CLEAN_CHARS = 16384;
+
+export function cleanLatexTitle(rawTitle) {
+  let out = String(rawTitle ?? '').slice(0, MAX_TITLE_CLEAN_CHARS);
+  // Iteratively strip footnotes/thanks and unwrap 2-arg macros (\textcolor{c}{inner}, \href{url}{inner}) with O(1) stack
+  for (let pass = 0; pass < 8; pass += 1) {
+    const next = rewriteBalancedMacros(
+      rewriteBalancedMacros(out, TITLE_DROP_1ARG_MACROS, 1, -1),
+      TITLE_UNWRAP_2ARG_MACROS,
+      2,
+      1
+    );
+    if (next === out) break;
+    out = next;
+  }
+  // Replace explicit LaTeX linebreaks (\\ or \\[4pt] or \newline) with spaces
+  out = out.replace(/\\\\(?:\*?\s*\[[^\]]*\])?/g, ' ').replace(/\\newline\b/g, ' ');
+  // Strip sizing/formatting command names while keeping inner text (\Huge{\textit{Foo}} -> Foo)
+  out = out.replace(/\\[A-Za-z@]+\*?(?:\[[^\]]*\])?/g, ' ');
+  out = out.replace(/[{}~]/g, ' ').replace(/\s+/g, ' ').trim();
+  return out;
+}
+
 function stripLatexMarkupForWordCount(text) {
   let out = String(text ?? '')
     .replace(/\\begin\{(?:equation|align|gather|thebibliography)\*?\}[\s\S]*?\\end\{(?:equation|align|gather|thebibliography)\*?\}/g, ' ')
@@ -718,7 +823,8 @@ export function analyzeLatexDocument(rawSource, options = {}) {
     docClass,
     packages,
     packageNames: [...new Set(packages.map((p) => p.name))],
-    title: titleCall ? titleCall.arg.replace(/\s+/g, ' ').trim() : '',
+    title: titleCall ? cleanLatexTitle(titleCall.arg) : '',
+    titleRaw: titleCall ? titleCall.arg.replace(/\s+/g, ' ').trim() : '',
     authorsRaw: authorCalls.map((c) => c.arg.replace(/\s+/g, ' ').trim()).filter(Boolean),
     sections,
     sectionTitlesLower: sections.map((s) => s.title.toLowerCase()),

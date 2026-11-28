@@ -49,7 +49,7 @@ function buildAnchoredExcerpts(rawSource, maxChars) {
     blocks.push(`[BODY:1] ${clean.slice(0, Math.max(1000, maxChars - 2500))}`);
   } else {
     const remainingBudget = Math.max(2000, maxChars - blocks.join('\n').length);
-    const perSecCap = Math.max(600, Math.floor(remainingBudget / Math.min(secMatches.length, 10)));
+    const perSecCap = Math.max(800, Math.floor(remainingBudget / Math.min(secMatches.length, 14)));
     for (let i = 0; i < secMatches.length; i += 1) {
       const cur = secMatches[i];
       const nextIdx = i + 1 < secMatches.length ? secMatches[i + 1].index : body.length;
@@ -80,7 +80,9 @@ function buildAnchoredExcerpts(rawSource, maxChars) {
 }
 
 export function buildFrozenDossier(rawManuscript, venue, tier0Report = null, options = {}) {
-  const maxChars = options.maxChars ?? 32000; // ~8,000 tokens default compact budget
+  // Adaptive budget: 96k chars (~24k tokens) for archival journals, 64k chars (~16k tokens) for conferences
+  const defaultMaxChars = venue?.kind === 'journal' ? 96000 : 64000;
+  const maxChars = options.maxChars ?? defaultMaxChars;
   const redacted = redactManuscript(String(rawManuscript ?? ''), {
     redactTerms: options.redactTerms ?? [],
     redactAffiliations: options.redactAffiliations ?? []

@@ -11,12 +11,14 @@ import {
   listVenues,
   diffVenues,
   validateRegistry,
+  matchVenuesForManuscript,
   runTier0Preflight,
   verifyCitationsOnline,
   runCouncilReview,
   inspectRegistryFreshness,
   renderHtmlReport,
   renderReadinessBadgeSvg,
+  startStudioServer,
   installPlugin
 } from '../src/index.mjs';
 import { writeFileAtomicNoDelete } from '../src/core/path-safety.mjs';
@@ -95,6 +97,8 @@ function printHelp() {
   process.stdout.write(`VenueGate v${PKG_VERSION} — Living CS Venue Registry & Blind Multi-Seat Academic Reviewer
 
 Usage:
+  venuegate studio [--port 43925] [--json]
+  venuegate match <manuscript.tex> [--kind all|conference|journal] [--top 6] [--bib <refs.bib>] [--json]
   venuegate list [--domain <d>] [--kind conference|journal] [--ccf A] [--tier S|A] [--query <q>] [--json]
   venuegate info <venue> [--json]
   venuegate diff <from-venue> <to-venue> [--json]
@@ -107,6 +111,8 @@ Usage:
   venuegate install <antigravity|claude-code> [--target-dir <dir>] [--data-dir <dir>]
 
 Examples:
+  venuegate studio
+  venuegate match paper.tex --kind conference --top 5
   venuegate list --ccf A
   venuegate diff neurips tpami
   venuegate check paper.tex --venue iclr --code ./src
@@ -172,6 +178,80 @@ async function main() {
   const registry = loadRegistry({
     registryRoot: typeof flags.registry === 'string' ? flags.registry : undefined
   });
+
+  if (cmd === 'studio') {
+    const portFlag = parseNonNegNumberFlag(flags, 'port');
+    if (!portFlag.ok || (portFlag.value !== undefined && (!Number.isInteger(portFlag.value) || portFlag.value > 65535))) {
+      process.stderr.write('Flag --port must be an integer between 0 and 65535.\n');
+      process.exitCode = 2;
+      return;
+    }
+    const port = portFlag.value ?? 43925;
+    const handle = await startStudioServer({ registry, port });
+    if (flags.json) {
+      printJson({ ok: true, url: handle.url, host: handle.host, port: handle.port });
+    } else {
+      process.stdout.write(`VenueGate Studio running at ${handle.url} (127.0.0.1 only; press Ctrl+C to stop)\n`);
+    }
+    await new Promise((resolve) => {
+      const stop = () => handle.close().then(resolve);
+      process.once('SIGINT', stop);
+      process.once('SIGTERM', stop);
+    });
+    return;
+  }
+
+  if (cmd === 'match') {
+    const file = positionals[1];
+    if (!file) {
+      process.stderr.write('Usage: venuegate match <manuscript.tex> [--kind all|conference|journal] [--top 6] [--bib <refs.bib>] [--json]\n');
+      process.exitCode = 2;
+      return;
+    }
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      process.stderr.write(`Manuscript file not found: ${file}\n`);
+      process.exitCode = 2;
+      return;
+    }
+    const bibFlag = validateOptionalPathFlag(flags, 'bib', 'file');
+    if (!bibFlag.ok) {
+      process.stderr.write(`${bibFlag.error}\n`);
+      process.exitCode = 2;
+      return;
+    }
+    const topFlag = parseNonNegNumberFlag(flags, 'top');
+    if (!topFlag.ok || (topFlag.value !== undefined && (!Number.isInteger(topFlag.value) || topFlag.value < 1 || topFlag.value > 170))) {
+      process.stderr.write('Flag --top must be an integer between 1 and 170.\n');
+      process.exitCode = 2;
+      return;
+    }
+    const validKinds = new Set(['all', 'conference', 'journal']);
+    if (flags.kind !== undefined && (typeof flags.kind !== 'string' || !validKinds.has(flags.kind.toLowerCase()))) {
+      process.stderr.write(`Invalid value for --kind: "${String(flags.kind)}". Use all, conference, or journal.\n`);
+      process.exitCode = 2;
+      return;
+    }
+    const bibContent = bibFlag.value ? fs.readFileSync(bibFlag.value, 'utf8') : '';
+    const res = matchVenuesForManuscript(file, registry, {
+      isFilePath: true,
+      bibContent,
+      kind: typeof flags.kind === 'string' ? flags.kind.toLowerCase() : 'all',
+      topK: topFlag.value ?? 6
+    });
+    if (flags.json) printJson(res);
+    else {
+      const p = res.paperProfile;
+      process.stdout.write(`VenueGate Auto-Match [$0.00] — ${p.title}\n`);
+      process.stdout.write(`Detected Area: ${p.detectedArea} | Est. Length: ${p.estimatedBodyPages}p (${p.bodyWords} words) | Recommended: ${p.recommendedKind}\n\n`);
+      for (const r of res.recommendations) {
+        const ccf = r.rankings?.ccf_2026 ? `CCF-${r.rankings.ccf_2026}` : '—';
+        process.stdout.write(`  ${String(r.score).padStart(3)}% [${r.fitLabel.padEnd(12)}] ${r.name.padEnd(16)} ${r.kind.padEnd(10)} ${ccf.padEnd(6)} blockers=${r.tier0Blockers}\n`);
+        if (r.reasons[0]) process.stdout.write(`       Why: ${r.reasons[0]}\n`);
+        if (r.gaps[0]) process.stdout.write(`       Gap: ${r.gaps[0]}\n`);
+      }
+    }
+    return;
+  }
 
   if (cmd === 'doctor') {
     const validation = validateRegistry(registry);

@@ -3,7 +3,8 @@ export { parseYaml, stringifyYaml, YamlParseError } from './core/yaml.mjs';
 export { redactSecrets, redactManuscript } from './core/redact.mjs';
 export { hasUnsafePathTraits, assertSafeRelativePath, resolveContainedPath, isZipSlipEntry } from './core/path-safety.mjs';
 export { loadRegistry, findVenue, listVenues, diffVenues, validateRegistry, DEFAULT_REGISTRY_ROOT } from './core/registry.mjs';
-export { stripLatexComments, maskVerbatimEnvironments, flattenLatexProject, analyzeLatexDocument, parseBibtex, checkMathAndEnvBalance, diagnoseLatexLog } from './tier0/latex-parser.mjs';
+export { matchVenuesForManuscript } from './core/venue-matcher.mjs';
+export { stripLatexComments, maskVerbatimEnvironments, flattenLatexProject, analyzeLatexDocument, cleanLatexTitle, parseBibtex, checkMathAndEnvBalance, diagnoseLatexLog } from './tier0/latex-parser.mjs';
 export { runStatCheck, pValueFromT, pValueFromF, pValueFromR, pValueFromChi2, pValueFromZ } from './tier0/statcheck.mjs';
 export { scanCodeForLeakage, scanCodeStringForLeakage } from './tier0/code-leak-scan.mjs';
 export { auditCitationsOffline, verifyCitationsOnline } from './tier0/citation-audit.mjs';
@@ -33,5 +34,6 @@ export {
 } from './council/budget.mjs';
 export { runCouncilReview, sealInitialReviews, COUNCIL_SEAT_ROSTER } from './council/engine.mjs';
 export { inspectRegistryFreshness } from './sync/live-sync.mjs';
-export { renderHtmlReport, renderReadinessBadgeSvg } from './report/html-report.mjs';
+export { renderHtmlReport, renderReadinessBadgeSvg, buildRevisionPlan, groupTier0Findings } from './report/html-report.mjs';
+export { startStudioServer } from './studio/studio-server.mjs';
 export { installPlugin } from './install/installer.mjs';

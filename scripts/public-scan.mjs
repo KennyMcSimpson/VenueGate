@@ -80,8 +80,8 @@ function walk(dir) {
         violations.push(`${rel}: forbidden sqlite reference in production code`);
       }
     }
-    if (rel.startsWith('src/report/') && DOM_SINK_RE.test(content)) {
-      violations.push(`${rel}: forbidden unsafe HTML sink in report renderer`);
+    if ((rel.startsWith('src/report/') || rel.startsWith('src/studio/')) && DOM_SINK_RE.test(content)) {
+      violations.push(`${rel}: forbidden unsafe HTML sink in UI/report renderer`);
     }
   }
 }

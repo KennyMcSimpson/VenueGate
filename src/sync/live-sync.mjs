@@ -38,7 +38,7 @@ export async function inspectRegistryFreshness(registry, options = {}) {
       try {
         const resp = await fetchFn(url, {
           method: 'GET',
-          headers: { 'User-Agent': 'VenueGate/0.1.0' },
+          headers: { 'User-Agent': 'VenueGate/0.2.0' },
           signal: AbortSignal.timeout(options.timeoutMs ?? 8000)
         });
         if (!resp.ok) {
@@ -63,7 +63,7 @@ export async function inspectRegistryFreshness(registry, options = {}) {
         const resp = await fetchFn(url, {
           method: 'HEAD',
           redirect: 'follow',
-          headers: { 'User-Agent': 'VenueGate/0.1.0' },
+          headers: { 'User-Agent': 'VenueGate/0.2.0' },
           signal: AbortSignal.timeout(options.timeoutMs ?? 8000)
         });
         urlChecks.push({ id: v.id, url, status: resp.status, ok: resp.status >= 200 && resp.status < 400 });

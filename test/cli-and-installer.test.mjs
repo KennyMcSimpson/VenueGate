@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CLI = path.join(ROOT, 'bin', 'venuegate.mjs');
+const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 
 function runCli(args, cwd = ROOT) {
   return spawnSync(process.execPath, [CLI, ...args], {
@@ -23,7 +24,7 @@ describe('VenueGate CLI End-to-End & Pure-Copy Installer', () => {
   it('runs --version, doctor --json, list --ccf A --json, info iclr --json, diff neurips tpami --json, and sync --json', () => {
     const ver = runCli(['--version']);
     assert.equal(ver.status, 0);
-    assert.equal(ver.stdout.trim(), '0.1.0');
+    assert.equal(ver.stdout.trim(), PKG_VERSION);
 
     const doc = runCli(['doctor', '--json']);
     assert.equal(doc.status, 0);

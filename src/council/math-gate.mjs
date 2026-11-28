@@ -150,6 +150,7 @@ export function validateSeatBallot(ballot) {
     violations,
     rawScore: score,
     effectiveScore,
+    clamped: VALID_STANCE_SCORES.includes(score) && effectiveScore !== score,
     dMin,
     hasP0,
     hasP1,

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href=".github/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-4--Gate%20Verified-2f6f4e?style=flat-square" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/version-0.1.0-1a1917?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-0.2.0-1a1917?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/venues-170%20Verified%20(162%20CS%20%2B%208%20CNS%2FMed)-b55939?style=flat-square" alt="Venues" />
   <img src="https://img.shields.io/badge/runtime-Node%20%3E%3D22%20%C2%B7%20Zero%20Deps-2f6f4e?style=flat-square" alt="Zero Dependencies" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-5c5851?style=flat-square" alt="MIT License" /></a>
@@ -54,19 +54,25 @@ Most open-source AI paper reviewers suffer from five structural failures:
 Zero dependencies. Zero background daemons. Zero API keys required to try the demo or Tier-0 preflight.
 
 ```bash
-# 1. Run an instant $0.00 zero-key demo review (with interactive HTML report + SVG badge)
+# 0. Launch the calm interactive Local Review Studio (drop paper -> auto-match -> review & fix plan)
+node bin/venuegate.mjs studio
+
+# 1. Auto-match the best target conferences & journals across all 170 venues ($0.00)
+node bin/venuegate.mjs match main.tex --top 6
+
+# 2. Run an instant $0.00 zero-key demo review (4-tab editorial HTML report + SVG badge)
 node bin/venuegate.mjs demo --venue osdi --html report.html --badge readiness.svg
 
-# 2. Run $0.00 deterministic Desk-Reject preflight on your LaTeX manuscript + code repo
+# 3. Run $0.00 deterministic Desk-Reject preflight on your LaTeX manuscript + code repo
 node bin/venuegate.mjs check main.tex --venue iclr --bib refs.bib --code ./src
 
-# 3. Retarget a manuscript from one venue to another (exact structural migration checklist)
+# 4. Retarget a manuscript from one venue to another (exact structural migration checklist)
 node bin/venuegate.mjs diff neurips tpami
 
-# 4. Preview exact USD cost bounds before running a blind multi-seat LLM panel (--dry-run)
+# 5. Preview exact USD cost bounds before running a blind multi-seat LLM panel (--dry-run)
 node bin/venuegate.mjs review main.tex --venue iclr --tier standard --model openai/gpt-5 --dry-run
 
-# 5. Run 100% private local blind review via Ollama ($0.00) or BYOK cloud API
+# 6. Run 100% private local blind review via Ollama ($0.00) or BYOK cloud API
 node bin/venuegate.mjs review main.tex --venue iclr --tier standard --model ollama/qwen3:14b
 ```
 

@@ -8,9 +8,9 @@ import { parseBibtex } from './latex-parser.mjs';
 
 const PLACEHOLDER_RE = /\b(?:TODO|TBD|FIXME|XXX|20XX|19XX|insert\s+citation|placeholder|dummy\s+ref)\b/i;
 
-export function auditCitationsOffline(parsedLatex, bibContent = '', venue = null) {
+export function auditCitationsOffline(parsedLatex, bibContent = '', venue = null, preParsedEntries = null) {
   const issues = [];
-  const entries = bibContent ? parseBibtex(bibContent) : [];
+  const entries = Array.isArray(preParsedEntries) ? preParsedEntries : (bibContent ? parseBibtex(bibContent) : []);
   const bibMap = new Map(entries.map((e) => [e.key, e]));
 
   // 1. Undefined \cite{...} keys when .bib is available
@@ -136,7 +136,7 @@ export async function verifyCitationsOnline(bibContent, options = {}) {
       const url = `https://api.openalex.org/works?search=${q}&per-page=1`;
       const resp = await fetchFn(url, {
         method: 'GET',
-        headers: { 'User-Agent': 'VenueGate/0.1.0 (https://github.com/KennyMcSimpson/VenueGate)' },
+        headers: { 'User-Agent': 'VenueGate/0.2.0 (https://github.com/KennyMcSimpson/VenueGate)' },
         signal: AbortSignal.timeout(options.timeoutMs ?? 8000)
       });
       if (!resp.ok) {

@@ -6,6 +6,8 @@ description: Zero-daemon living academic venue registry (170+ verified CS confer
 # VenueGate Skill
 
 Use this skill whenever the user asks to:
+- Launch the interactive local **Review Studio** (`venuegate studio`) for a guided drop-paper -> auto-match venue -> review -> prioritized revision checklist workflow;
+- **Auto-match the best target venues** across 170 CS conferences and journals (`venuegate match <manuscript.tex>`) when unsure where to submit;
 - Check a LaTeX paper draft for **Desk-Reject risks** against a specific CS conference or journal (NeurIPS, ICLR, ICML, CVPR, ACL/ARR, OSDI, SOSP, SIGCOMM, IEEE S&P, USENIX Security, ICSE, FSE, POPL, CHI, RSS, ICRA, STOC, IEEE TPAMI, IEEE TMI, Nature, etc.);
 - Compare submission rules or plan a **resubmission / retargeting migration** between two venues (`diff --from A --to B`);
 - Look up up-to-date 2025-2026 venue policies (page caps, blinding posture, mandatory sections, AI disclosure rules, rebuttal/revision rules, CCF-2026 & CSRankings status);
@@ -18,6 +20,14 @@ Never hardcode machine-specific paths. Locate the VenueGate CLI relative to this
 - The CLI entry point is `<pluginRoot>/bin/venuegate.mjs` (or global `venuegate` if installed via npm).
 
 ## Standard Operating Workflow
+
+0. **Launch Interactive Local Studio or Auto-Match Best Venues (`$0.00`)**:
+   ```bash
+   node "<pluginRoot>/bin/venuegate.mjs" studio --port 43925
+   node "<pluginRoot>/bin/venuegate.mjs" match "<manuscript.tex>" [--kind all|conference|journal] [--top 6] [--json]
+   ```
+   - Use `match` when the user drops a paper without knowing the best target conference or journal.
+   - Use `studio` when the user wants a calm visual browser workflow to drop a paper, pick/match a venue, check off revision items, and compare retargeting diffs.
 
 1. **Always start at Tier 0 (`$0.00`, zero LLM tokens)**:
    ```bash

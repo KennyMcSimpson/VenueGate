@@ -314,8 +314,12 @@ export function diffVenues(registry, fromQuery, toQuery) {
     b ? `Adjust body length from ${a ?? 'unbounded'} to ${b} pages (policy: ${to.hard_gates.page_count_policy ?? 'body_only'}).`
       : `Target venue has no strict page cap (previous limit: ${a} pages); ensure archival completeness.`
   );
-  compareField('length', 'page_count_policy', from.hard_gates.page_count_policy, to.hard_gates.page_count_policy, (a, b) =>
-    `Verify page-count boundary: "${a ?? 'body_only'}" -> "${b ?? 'body_only'}".`
+  compareField(
+    'length',
+    'page_count_policy',
+    from.hard_gates.page_count_policy ?? 'body_only',
+    to.hard_gates.page_count_policy ?? 'body_only',
+    (a, b) => `Verify page-count boundary: "${a}" -> "${b}".`
   );
   compareField('length', 'word_limit', from.hard_gates.word_limit, to.hard_gates.word_limit, (a, b) =>
     b ? `Target enforces a ${b}-word limit (previously ${a ?? 'none'}).` : null

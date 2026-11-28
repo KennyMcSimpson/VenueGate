@@ -2,6 +2,17 @@
 
 All notable changes to VenueGate are documented in this file.
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- **Interactive Local Review Studio (`venuegate studio`)**: zero-dependency, 127.0.0.1-only 3-step editorial workspace (`1. Add Paper -> 2. Pick or Auto-Match Venue -> 3. Review & Fix Plan`) with drag-and-drop `.tex`/`.md`/`.bib`, 4 realistic built-in sample drafts, one-click venue retargeting diff, downloadable standalone `.html` reports & `.svg` badges, strict non-inline CSP, and Host/Origin CSRF & 2 MiB payload guards.
+- **Zero-Cost 170-Venue Auto-Matcher (`venuegate match`)**: deterministically ranks all 170 conferences and journals across 4 transparent axes (Domain/Topic Fit, Length/Format Readiness, Exact Tier-0 Gate Survival on shortlist, and Prestige Calibration) with plain-English fit reasons and concrete pre-submission gaps.
+- **Zero-Fatigue Editorial HTML Reports**: redesigned Warm Paper / Deep Charcoal 4-tab standalone report (`Action Plan`, `Preflight Gate ($0)`, `Blind Panel & Rubric`, `Retarget & Audit Trail`) featuring a deduplicated, checkable P0/P1/P2 revision checklist and smart collapsible grouping for repeated Tier-0 findings.
+
+### Changed
+- **Adaptive Long-Paper Dossier Budget**: raised default dossier excerpt caps from `32k` to `64k` chars for conferences and `96k` chars for archival journals (`src/council/dossier.mjs`), eliminating premature truncation on full-length papers.
+- **Clean LaTeX Title Extraction**: added `cleanLatexTitle` in `src/tier0/latex-parser.mjs` to strip display sizing macros (`\Huge`, `\textbf`, `\textit`, `\\`, `\thanks`) while keeping readable titles intact.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

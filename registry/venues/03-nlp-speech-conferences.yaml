@@ -1,0 +1,254 @@
+venues:
+  - id: arr
+    name: ACL Rolling Review
+    full_name: ACL Rolling Review (Unified Review System for ACL/EMNLP/NAACL/EACL/COLING 2027)
+    kind: rolling_system
+    domain: nlp-speech
+    tier: S
+    aliases: [acl-arr, aclrollingreview]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: nlp, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    openreview_venue_id: aclweb.org/ACL/ARR
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      preprint_anonymity_window: none
+      mandatory_sections: [limitations, paper_checklist]
+      max_submissions_per_author: 20
+      max_first_author_submissions: 5
+    ai_policy:
+      disclosure_location: Responsible NLP Checklist Section E/E1 and Acknowledgments/Methods; automated hallucinated-reference desk reject
+    review_process:
+      platform: openreview
+      cadence: 10_week_cycles_5_per_year
+      rating_scale: "Soundness (1-5 step 0.5), Excitement (1-5 step 0.5), Overall (1-5 step 0.5, 9 anchors)"
+      rebuttal: text_only_no_pdf_revision
+      sustainable_reviewing_2026_10: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://aclrollingreview.org/cfp"
+        - url: "https://aclrollingreview.org/reviewform"
+
+  - id: acl
+    name: ACL
+    full_name: Annual Meeting of the Association for Computational Linguistics
+    kind: conference
+    domain: nlp-speech
+    tier: S
+    aliases: [acl2026, acl-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: nlp, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    openreview_venue_id: aclweb.org/ACL/2026/Conference
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      preprint_anonymity_window: none
+      mandatory_sections: [limitations, paper_checklist]
+    review_process:
+      platform: openreview
+      via_arr: true
+      findings_track: true
+      rebuttal: text_only_via_arr
+    soul_delta:
+      notes:
+        - "Strongest preference for linguistic/mechanistic insight, probing, and error analysis; 2026 Paper Integrity Policy enforces citation audit."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.aclweb.org/"
+
+  - id: emnlp
+    name: EMNLP
+    full_name: Conference on Empirical Methods in Natural Language Processing
+    kind: conference
+    domain: nlp-speech
+    tier: S
+    aliases: [emnlp2026, emnlp-2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: nlp, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    openreview_venue_id: EMNLP/2026/Conference
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      preprint_anonymity_window: none
+      mandatory_sections: [limitations, paper_checklist]
+    review_process:
+      platform: openreview
+      via_arr: true
+      findings_track: true
+      public_checklist_appendix: true
+      automated_citation_scanner: "GPTZero + manual audit (>=1 fake title or >=3 mismatched author lists -> desk reject)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.emnlp.org/"
+
+  - id: naacl
+    name: NAACL
+    full_name: Annual Conference of the Nations of the Americas Chapter of the ACL
+    kind: conference
+    domain: nlp-speech
+    tier: A
+    aliases: [naacl2025, naacl2027]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: nlp, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      preprint_anonymity_window: none
+      mandatory_sections: [limitations, paper_checklist]
+    review_process:
+      platform: openreview
+      via_arr: true
+      findings_track: true
+      cadence: skips_years_when_acl_in_north_america
+    provenance:
+      edition_verified: "2025"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2025.naacl.org/"
+
+  - id: eacl
+    name: EACL
+    full_name: Conference of the European Chapter of the Association for Computational Linguistics
+    kind: conference
+    domain: nlp-speech
+    tier: A
+    aliases: [eacl2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      preprint_anonymity_window: none
+      mandatory_sections: [limitations, paper_checklist]
+    review_process:
+      platform: openreview
+      via_arr: true
+      findings_track: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.eacl.org/"
+
+  - id: coling
+    name: COLING
+    full_name: International Conference on Computational Linguistics (Biennial; 2027 full ARR)
+    kind: conference
+    domain: nlp-speech
+    tier: A
+    aliases: [coling2025, coling2027]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: B }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: acl_latex
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [limitations]
+    review_process:
+      cadence: biennial_odd_years
+      findings_track: false
+    provenance:
+      edition_verified: "2025"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://coling2025.org/"
+
+  - id: interspeech
+    name: Interspeech
+    full_name: Annual Conference of the International Speech Communication Association (ISCA)
+    kind: conference
+    domain: nlp-speech
+    tier: S
+    aliases: [interspeech2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: interspeech_paper_kit
+      columns: 2
+      page_limit: 4
+      ref_page_limit: 1
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      preprint_anonymity_window: 1_month_before_deadline_until_decision
+      mandatory_sections: [ai_disclosure, paper_checklist]
+    ai_policy:
+      disclosure_location: Generative AI Use Disclosure on Page 5 (shared with References/Acknowledgments); core prose generation forbidden
+    review_process:
+      platform: cmt
+      rating_scale: "4-tier sub-axes + 6-tier overall"
+      rebuttal: 1_week_text_response
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.interspeech2026.org/"
+
+  - id: icassp
+    name: ICASSP
+    full_name: IEEE International Conference on Acoustics, Speech, and Signal Processing
+    kind: conference
+    domain: nlp-speech
+    tier: S
+    aliases: [icassp2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: B }
+    publisher: pub-ieee-pspb
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: icassp_current_year_kit
+      columns: 2
+      page_limit: 4
+      ref_page_limit: 1
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: single_blind
+      max_submissions_per_author: 9
+      mandatory_sections: [ethics]
+    review_process:
+      platform: ieee_cms
+      rating_scale: "5-tier overall"
+      rebuttal: 1_week_text_no_pdf
+    soul_delta:
+      notes:
+        - "Single-anonymous review (unlike Interspeech double-blind); mandatory Compliance with Ethical Standards section on Page 5 even for pure simulations."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.ieeeicassp.org/"

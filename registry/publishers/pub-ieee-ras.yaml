@@ -1,0 +1,8 @@
+id: pub-ieee-ras
+extends: pub-ieee-pspb
+name: IEEE Robotics and Automation Society (2025 Soft Double-Anonymous)
+hard_gates:
+  blinding: soft_double_blind
+review_process:
+  journal_to_conference_window_days: 270
+  rebuttal: none

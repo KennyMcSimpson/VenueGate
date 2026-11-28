@@ -1,0 +1,306 @@
+venues:
+  - id: kdd
+    name: KDD
+    full_name: ACM SIGKDD Conference on Knowledge Discovery and Data Mining (Research & ADS Tracks)
+    kind: conference
+    domain: dm-ir-web
+    tier: S
+    aliases: [sigkdd, kdd2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: dm, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    openreview_venue_id: KDD.org/2026/Conference
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 8
+      camera_ready_total_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: openreview
+      cadence: semi_annual_2_cycles
+      rating_scale: "1-4 multi-axis"
+      rebuttal: text_response
+      major_revision: resubmit_next_cycle_with_1p_summary_of_changes
+    soul_delta:
+      notes:
+        - "ADS Track desk-rejects papers without post-launch production quantification (unless Blocked or Unrealistic exception)."
+        - "All authors must have complete 5-year OpenReview profiles or risk desk rejection."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://kdd2026.kdd.org/research-track-call-for-papers/"
+
+  - id: www
+    name: WWW
+    full_name: ACM Web Conference (TheWebConf)
+    kind: conference
+    domain: dm-ir-web
+    tier: S
+    aliases: [thewebconf, www2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: web_ir, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    openreview_venue_id: thewebconf.org/WWW/2026/Conference
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: openreview
+      rebuttal: one_way_limited_text
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www2026.thewebconf.org/"
+
+  - id: sigir
+    name: SIGIR
+    full_name: ACM SIGIR Conference on Research and Development in Information Retrieval
+    kind: conference
+    domain: dm-ir-web
+    tier: S
+    aliases: [sigir2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: web_ir, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    openreview_venue_id: sigir.org/SIGIR/2026/Conference
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 9
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      platform: openreview
+      rebuttal: none
+      camera_ready_bonus_page: 1
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sigir2026.org/"
+
+  - id: wsdm
+    name: WSDM
+    full_name: ACM International Conference on Web Search and Data Mining
+    kind: conference
+    domain: dm-ir-web
+    tier: A
+    aliases: [wsdm2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 9
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      rebuttal: none
+    soul_delta:
+      notes:
+        - "WSDM 2026 expanded from 8+2 (2025) to 9 pages + unlimited References & Ethical Considerations."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.wsdm-conference.org/2026/"
+
+  - id: recsys
+    name: RecSys
+    full_name: ACM Conference on Recommender Systems
+    kind: conference
+    domain: dm-ir-web
+    tier: A
+    aliases: [recsys2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: B }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 8
+      short_page_limit: 4
+      page_count_policy: body_plus_appendix
+      forbidden_class_options: [manuscript]
+      blinding: double_blind
+    review_process:
+      rebuttal: short_5_to_6_days_factual_only
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://recsys.acm.org/recsys26/"
+
+  - id: cikm
+    name: CIKM
+    full_name: ACM International Conference on Information and Knowledge Management
+    kind: conference
+    domain: dm-ir-web
+    tier: A
+    aliases: [cikm2025, cikm2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 9
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+      mandatory_sections: [ai_disclosure]
+    ai_policy:
+      disclosure_location: Mandatory uncounted GenAI Usage Disclosure section immediately before References; pure LLM prose forbidden
+    review_process:
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://cikm2026.diag.uniroma1.it/"
+
+  - id: icdm
+    name: ICDM
+    full_name: IEEE International Conference on Data Mining
+    kind: conference
+    domain: dm-ir-web
+    tier: A
+    aliases: [icdm2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-dm-ir-recsys]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 10
+      page_count_policy: all_inclusive
+      blinding: triple_blind
+      mandatory_sections: [paper_checklist]
+    review_process:
+      rebuttal: none
+      acceptance_split: "Regular (10p) or downgraded Short (6p)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www3.cs.stonybrook.edu/~icdm2026/"
+
+  - id: sigmod
+    name: SIGMOD
+    full_name: ACM SIGMOD International Conference on Management of Data (PACMMOD)
+    kind: conference
+    domain: db-systems
+    tier: S
+    aliases: [pacmmod, sigmod2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: databases, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-db-systems]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      cadence: quarterly_4_rounds
+      rebuttal: 8d_author_feedback_plus_7d_interactive_2026
+      major_revision: 30_day_minor_or_major_revision_restored_2026
+      reject_embargo_months: 12
+      artifact_program: SIGMOD_ARI
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.sigmod.org/"
+        - url: "https://reproducibility.sigmod.org/"
+
+  - id: vldb
+    name: PVLDB / VLDB
+    full_name: Proceedings of the VLDB Endowment (International Conference on Very Large Data Bases)
+    kind: conference
+    domain: db-systems
+    tier: S
+    aliases: [pvldb, vldb2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: databases, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-db-systems]
+    hard_gates:
+      template: pvldb_pinned_acmart
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_plus_appendix
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+      max_submissions_per_month: 2
+      max_submissions_per_year: 12
+    review_process:
+      cadence: monthly_12_rounds_abstract_25th_prior
+      rebuttal: none
+      major_revision: strict_one_shot_revision_2.5_to_3_months
+      reject_embargo_months: 12
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.vldb.org/pvldb/volumes/19/submission"
+
+  - id: icde
+    name: ICDE
+    full_name: IEEE International Conference on Data Engineering
+    kind: conference
+    domain: db-systems
+    tier: S
+    aliases: [icde2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: databases, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-db-systems]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: single_blind
+      mandatory_sections: [ai_disclosure]
+    review_process:
+      cadence: semi_annual_2_rounds
+      major_revision: phase1_rnr_5_weeks_to_binary_phase2
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://icde2026.github.io/"
+
+  - id: pods
+    name: PODS
+    full_name: ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems (PACMMOD)
+    kind: conference
+    domain: theory-db
+    tier: A
+    aliases: [pods2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: databases, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 15
+      page_count_policy: body_only
+      blinding: lightweight_double_blind
+      forbid_online_only_appendix: true
+    review_process:
+      cadence: semi_annual_2_cycles
+      rebuttal: short_factual_pointers_only
+      major_revision: conditional_2_to_4_weeks
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://databasetheory.org/"

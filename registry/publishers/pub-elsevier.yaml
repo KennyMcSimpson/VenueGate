@@ -1,0 +1,16 @@
+id: pub-elsevier
+name: Elsevier Academic Journals
+hard_gates:
+  template: elsarticle
+  columns: 1
+  blinding: single_blind
+  mandatory_sections: [highlights, data_availability]
+ai_policy:
+  authorship_allowed: false
+  copy_editing_disclosure_required: false
+  disclosure_location: Declaration of Generative AI and AI-assisted technologies in the writing process (before References)
+  reviewer_public_llm_forbidden: true
+  summary: "Elsevier GenAI policy: strictly language/readability assistance only; mandatory declaration section before References; zero AI creation or alteration of research images; reviewers banned from uploading to public LLMs."
+review_process:
+  oa_model: hybrid_oa
+  major_revision: allowed

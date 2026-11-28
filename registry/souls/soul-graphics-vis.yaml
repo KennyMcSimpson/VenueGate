@@ -1,0 +1,19 @@
+id: soul-graphics-vis
+name: Computer Graphics, Geometry, Rendering & Visualization
+rubric:
+  axes: [Visual Aesthetics, Temporal Stability, Algorithmic/Visual Novelty, Perceptual/User Validation]
+  scale: "6-tier categorical or 1-5"
+review_dimensions: [Teaser & Visual Fidelity, Video Proof, Controllability & Performance, Nested-Model Evaluation]
+what_wins:
+  - "First-class uncut supplementary video showing temporal coherence, real-time interaction, and side-by-side comparisons"
+  - "High-magnification zoom insets with perceptual metrics (FLIP/LPIPS) alongside honest failure cases"
+  - "Visualization contributions aligned with Munzner's Nested Model (matching evaluation layer to claim layer)"
+fatal_anti_patterns:
+  - "Missing, low-resolution, flickering, or cherry-picked supplementary video (video is often reviewed before text)"
+  - "Visually unattractive artifacts (aliasing, washed-out lighting, geometry popping) despite marginally higher PSNR"
+  - "Mismatched visualization evaluation (proving visual encoding legibility via algorithm runtime, or engineering dashboard without domain abstraction)"
+  - "Pseudo user study (N=6 t-test, labmates posing as domain experts, or subjective questionnaire without task completion accuracy)"
+  - "Generative diffusion wrapper lacking geometric consistency, physical conservation, or interactive controllability"
+domain_method_checks:
+  - "Check Munzner Nested Model level alignment (Domain -> Abstraction -> Idiom -> Algorithm)"
+  - "Verify frame-rate / memory scaling on production-complexity assets and GRSI replicability readiness"

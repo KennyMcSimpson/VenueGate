@@ -1,0 +1,66 @@
+{
+  "name": "venuegate",
+  "version": "0.1.0",
+  "description": "Zero-dependency living academic venue registry (160+ CS conferences & journals), $0 deterministic Desk-Reject preflight, cross-venue retargeting diff, and blind multi-seat peer-review engine calibrated to NeurIPS, ICLR, CVPR, ACL, OSDI, S&P, ICSE, CHI, IEEE TPAMI & more.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "venuegate": "./bin/venuegate.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./registry": "./src/core/registry.mjs",
+    "./tier0": "./src/tier0/preflight.mjs",
+    "./council": "./src/council/engine.mjs",
+    "./math-gate": "./src/council/math-gate.mjs",
+    "./report": "./src/report/html-report.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "registry/",
+    "skills/",
+    "plugin.json",
+    "assets/logo.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "peer-review",
+    "academic-publishing",
+    "latex",
+    "desk-reject",
+    "ccf",
+    "csrankings",
+    "openreview",
+    "statcheck",
+    "research-integrity",
+    "multi-agent",
+    "ai-agent-skill",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KennyMcSimpson/VenueGate.git"
+  },
+  "homepage": "https://github.com/KennyMcSimpson/VenueGate#readme",
+  "bugs": {
+    "url": "https://github.com/KennyMcSimpson/VenueGate/issues"
+  },
+  "scripts": {
+    "demo": "node bin/venuegate.mjs demo",
+    "doctor": "node bin/venuegate.mjs doctor",
+    "verify:registry": "node scripts/verify-registry.mjs",
+    "scan": "node scripts/public-scan.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "check": "node --check bin/venuegate.mjs && npm run scan && npm run verify:registry && npm test"
+  },
+  "dependencies": {}
+}

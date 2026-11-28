@@ -1,0 +1,18 @@
+id: soul-cv-multimodal
+name: Computer Vision & Multimodal Perception
+rubric:
+  axes: [Visual Impact, Technical Soundness, Ablation Completeness, Ethics & Datasets]
+  scale: "1-5 or 1-6"
+review_dimensions: [Empirical Rigor, Visual Evidence, Modality Load-Bearing, Ethics & Dataset Hygiene]
+what_wins:
+  - "Compelling visual evidence paired with thorough quantitative ablations and cross-dataset generalization"
+  - "Load-bearing multimodal modeling where removing the secondary modality breaks core performance"
+  - "Transparent limitations and clean ethical dataset governance"
+fatal_anti_patterns:
+  - "Using withdrawn/ethically banned vision datasets (DukeMTMC, MS-Celeb-1M, 80M Tiny Images, MegaFace, Brainwash, raw LAION-5B)"
+  - "Bag-of-tricks engineering without explaining why individual components improve performance"
+  - "Claiming private proprietary data as the primary paper contribution without public release commitment"
+  - "Missing controlled ablations, cross-dataset generalization, or matched compute/pretraining baseline fairness"
+domain_method_checks:
+  - "Verify quantitative SOTA table fairness (matched resolution, pretraining data, and inference budget)"
+  - "Verify qualitative side-by-side zoom insets and failure case transparency"

@@ -1,0 +1,15 @@
+{
+  "name": "venuegate",
+  "displayName": "VenueGate",
+  "description": "Zero-daemon academic preflight and blind multi-seat peer-review CLI calibrated to 160+ CS conferences and journals (CCF-A 2026 & all 27 CSRankings areas).",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/venuegate run a $0 Tier-0 desk-reject preflight on my manuscript for ICLR 2026",
+    "/venuegate diff submission requirements from NeurIPS to IEEE TPAMI",
+    "/venuegate run a blind multi-seat review with hard budget cap on my paper draft"
+  ],
+  "author": "VenueGate Contributors",
+  "homepage": "https://github.com/KennyMcSimpson/VenueGate",
+  "repository": "https://github.com/KennyMcSimpson/VenueGate"
+}

@@ -1,0 +1,16 @@
+id: pub-acm-2026
+name: ACM Publications (2026 Open & GenAI Policy)
+hard_gates:
+  template: acmart
+  blinding: double_blind
+  conference_extension_policy: "Requires >=25% substantial new technical/intellectual content beyond prior conference paper with explicit prior-work citation."
+ai_policy:
+  authorship_allowed: false
+  copy_editing_disclosure_required: false
+  disclosure_location: Methods (for study design, code, data, or figures; pure language editing exempt as of May 2026)
+  reviewer_public_llm_forbidden: true
+  summary: "ACM Authorship Policy (May 2026): AI cannot be an author; pure copy-editing exempt from disclosure; research/code/data/figure use must be detailed in Methods; 100% ACM Open OA effective Jan 1, 2026."
+review_process:
+  oa_model: acm_open_full_oa_2026
+  rebuttal: text_response
+  major_revision: venue_dependent

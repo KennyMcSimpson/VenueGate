@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="VenueGate logo">
+  <rect x="6" y="6" width="116" height="116" rx="22" fill="#171614" stroke="#b55939" stroke-width="3"/>
+  <path d="M32 34 L64 96 L96 34" fill="none" stroke="#f6f4ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="26" y1="64" x2="102" y2="64" stroke="#d47a57" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="6" fill="#171614" stroke="#d47a57" stroke-width="3"/>
+</svg>

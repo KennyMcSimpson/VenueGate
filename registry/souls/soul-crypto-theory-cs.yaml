@@ -1,0 +1,19 @@
+id: soul-crypto-theory-cs
+name: Theoretical Computer Science, Provable Cryptography & Algorithmic Economics
+rubric:
+  axes: [Proof Rigor, Conceptual Breakthrough, Bound Tightness, Self-Contained Overview, Clarity]
+  scale: "PC + Sub-reviewer Proof Verification"
+review_dimensions: [Line-by-Line Proof Integrity, Reduction Tightness & Standard Assumptions, Front-Window Reading Contract, Exportable Technique]
+what_wins:
+  - "Complete, self-contained proofs with zero hand-waving and a textbook-clear Technical Overview inside the front 10-12 page reading contract"
+  - "Tight matching upper and lower bounds, standard cryptographic assumptions (LWE/DDH/SIS), or exportable new proof frameworks"
+  - "For algorithmic economics (EC/WINE): ironclad incentive compatibility (IC), individual rationality (IR), and economic intuition"
+fatal_anti_patterns:
+  - "Game-hopping or complexity reduction flaw (unproven indistinguishability hop, bad-event scaling bug in q_h/q_s, or missing dichotomy edge case)"
+  - "Pure empirical heuristic without worst-case/smoothed/average-case mathematical guarantee"
+  - "'It is easy to see' / 'proof omitted for full version' gaps in core theorems"
+  - "Hiding core definitions or proof architecture in a 60-page appendix beyond the 10/12-page reading contract"
+  - "Inventing unmotivated exotic models or bespoke non-standard cryptographic assumptions without cryptanalytic justification"
+domain_method_checks:
+  - "Verify reading contract window (STOC 2026: 12p; FOCS/SODA: 10p; WINE: 12p) and PODS same-PDF appendix rule"
+  - "Check IEEE TIT 2025-05 page cap (50p 1-col / 25p 2-col) and crypto-relevance bar"

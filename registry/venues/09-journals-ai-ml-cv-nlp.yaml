@@ -1,0 +1,373 @@
+venues:
+  - id: tpami
+    name: IEEE TPAMI
+    full_name: IEEE Transactions on Pattern Analysis and Machine Intelligence
+    kind: journal
+    domain: ai-cv-journal
+    tier: S
+    aliases: [ieee-tpami, pami]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-cv-multimodal, soul-ml-empirical]
+    hard_gates:
+      page_limit: 14
+      free_page_limit: 12
+      blinding: single_blind_optional_double
+    soul_delta:
+      fatal_anti_patterns:
+        - "Conference-shaped thin extension (<30-40% genuine algorithmic/theoretical advance) or narrow routine application"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tp"
+
+  - id: ijcv
+    name: IJCV
+    full_name: International Journal of Computer Vision
+    kind: journal
+    domain: ai-cv-journal
+    tier: S
+    aliases: [springer-ijcv]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-cv-multimodal]
+    hard_gates:
+      recommended_page_limit: 25
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://link.springer.com/journal/11263"
+
+  - id: jmlr
+    name: JMLR
+    full_name: Journal of Machine Learning Research
+    kind: journal
+    domain: ai-ml-journal
+    tier: S
+    aliases: [jmlr-org]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-ml-stat-theory, soul-ml-empirical]
+    hard_gates:
+      template: jmlr2e
+      columns: 1
+      blinding: single_blind
+    review_process:
+      oa_model: diamond_open_access
+      major_revision: ae_driven_archival
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.jmlr.org"
+
+  - id: tmlr
+    name: TMLR
+    full_name: Transactions on Machine Learning Research
+    kind: journal
+    domain: ai-ml-journal
+    tier: S
+    aliases: [tmlr-openreview]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-ml-empirical]
+    openreview_venue_id: TMLR
+    hard_gates:
+      template: tmlr
+      columns: 1
+      soft_page_threshold: 12
+      blinding: double_blind
+      conference_extension_policy: "Does not accept direct extensions of already published archival conference papers (uses reverse J2C presentation channel instead)."
+    ai_policy:
+      disclosure_location: First-page footnote disclosing LLM writing assistance
+    review_process:
+      platform: openreview
+      public_reviews: true
+      criterion: "Claims Supported by Evidence (reviewers forbidden from rejecting solely on perceived lack of hype/novelty)"
+      certifications: [Featured, Outstanding, Reproducibility, Survey]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://jmlr.org/tmlr"
+
+  - id: aij
+    name: AIJ
+    full_name: Artificial Intelligence (Elsevier)
+    kind: journal
+    domain: ai-general-journal
+    tier: S
+    aliases: [artificial-intelligence]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-ai-general, soul-ml-stat-theory]
+    hard_gates:
+      recommended_page_limit: 30
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciencedirect.com/journal/artificial-intelligence"
+
+  - id: tacl
+    name: TACL
+    full_name: Transactions of the Association for Computational Linguistics
+    kind: journal
+    domain: nlp-journal
+    tier: S
+    aliases: [transacl]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: tacl_latex
+      columns: 2
+      page_limit: 10
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: ojs
+      decisions: "(a) Accept / (b) Minor R&R / (c) Reject & Encourage Resubmit / (d) Reject (12m embargo)"
+      first_author_cooldown_2026_11: "1 new submission per 3 months; 9-month *ACL cooldown"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://transacl.org"
+
+  - id: cl
+    name: Computational Linguistics
+    full_name: Computational Linguistics (ACL / MIT Press)
+    kind: journal
+    domain: nlp-journal
+    tier: A
+    aliases: [coli]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-nlp-speech]
+    hard_gates:
+      template: clv2025
+      columns: 1
+      blinding: single_blind
+    review_process:
+      platform: ojs
+      oa_model: diamond_open_access
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://cljournal.org"
+
+  - id: nmi
+    name: Nature Machine Intelligence
+    full_name: Nature Machine Intelligence
+    kind: journal
+    domain: ai-ml-journal
+    tier: S
+    aliases: [natmachintell]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-life-med-cns, soul-ml-empirical]
+    hard_gates:
+      word_limit: 3500
+      abstract_word_limit: 150
+      max_display_items: 6
+      blinding: single_blind_optional_double
+      mandatory_sections: [data_availability]
+      conference_extension_policy: "Does not accept incremental extensions of published AI conference papers."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nature.com/natmachintell"
+
+  - id: ieee-tip
+    name: IEEE TIP
+    full_name: IEEE Transactions on Image Processing
+    kind: journal
+    domain: ai-cv-journal
+    tier: S
+    aliases: [tip]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-sps
+    souls: [soul-cv-multimodal]
+    hard_gates:
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://signalprocessingsociety.org"
+
+  - id: ieee-tnnls
+    name: IEEE TNNLS
+    full_name: IEEE Transactions on Neural Networks and Learning Systems
+    kind: journal
+    domain: ai-ml-journal
+    tier: A
+    aliases: [tnnls]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-ml-empirical]
+    hard_gates:
+      page_limit: 15
+      free_page_limit: 10
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      abstract_word_limit: 250
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://cis.ieee.org"
+
+  - id: ieee-tkde
+    name: IEEE TKDE
+    full_name: IEEE Transactions on Knowledge and Data Engineering
+    kind: journal
+    domain: dm-db-journal
+    tier: S
+    aliases: [tkde]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-dm-ir-recsys, soul-db-systems]
+    hard_gates:
+      page_limit: 14
+      blinding: single_blind_optional_double
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tk"
+
+  - id: ieee-tcyb
+    name: IEEE TCYB
+    full_name: IEEE Transactions on Cybernetics
+    kind: journal
+    domain: ai-ml-journal
+    tier: A
+    aliases: [tcyb]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-ml-empirical]
+    hard_gates:
+      page_limit: 12
+      free_page_limit: 10
+      mopc_usd_per_page: 175
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      abstract_word_limit: 250
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.ieeesmc.org"
+
+  - id: ieee-tmm
+    name: IEEE TMM
+    full_name: IEEE Transactions on Multimedia
+    kind: journal
+    domain: cv-multimodal-journal
+    tier: S
+    aliases: [tmm]
+    rankings: { ccf_2022: B, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-sps
+    souls: [soul-cv-multimodal]
+    hard_gates:
+      blinding: single_blind
+    soul_delta:
+      notes:
+        - "Promoted from CCF-B to CCF-A in CCF 7th edition (March 2026)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://signalprocessingsociety.org"
+
+  - id: ieee-tcsvt
+    name: IEEE TCSVT
+    full_name: IEEE Transactions on Circuits and Systems for Video Technology
+    kind: journal
+    domain: ai-cv-journal
+    tier: A
+    aliases: [tcsvt]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-cv-multimodal]
+    hard_gates:
+      page_limit: 14
+      free_page_limit: 11
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ieee-cas.org"
+
+  - id: ieee-taffc
+    name: IEEE TAFFC
+    full_name: IEEE Transactions on Affective Computing
+    kind: journal
+    domain: ai-hci-journal
+    tier: A
+    aliases: [taffc]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-cv-multimodal, soul-hci-education]
+    hard_gates:
+      page_limit: 12
+      blinding: single_blind_optional_double
+      mandatory_sections: [irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/ta"
+
+  - id: ieee-taslp
+    name: IEEE TASLP
+    full_name: IEEE Transactions on Audio, Speech and Language Processing (IEEE-only title since 2025)
+    kind: journal
+    domain: nlp-speech-journal
+    tier: A
+    aliases: [taslp, ieee-acm-taslp]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-sps
+    souls: [soul-nlp-speech]
+    hard_gates:
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://signalprocessingsociety.org"
+
+  - id: pattern-recognition
+    name: Pattern Recognition
+    full_name: Pattern Recognition (Elsevier)
+    kind: journal
+    domain: ai-cv-journal
+    tier: A
+    aliases: [pr-journal, elsevier-pr]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-cv-multimodal, soul-ml-empirical]
+    hard_gates:
+      recommended_page_limit: 35
+      abstract_word_limit: 250
+      max_keywords: 6
+      highlights_max_chars_each: 85
+      blinding: single_blind
+      mandatory_sections: [highlights, data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciencedirect.com/journal/pattern-recognition"

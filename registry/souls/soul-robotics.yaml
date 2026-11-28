@@ -1,0 +1,19 @@
+id: soul-robotics
+name: Robotics, Embodied Intelligence & Autonomous Control
+rubric:
+  axes: [Real-World Physical Validation, Scientific/Algorithmic Depth, Failure Mode Transparency, Reproducibility & Video Proof, Clarity]
+  scale: "CEB A-D/U (ICRA/IROS) or OpenReview 1-10 (CoRL)"
+review_dimensions: [Physical Hardware Closed-Loop, Multi-Trial Statistics & OOD, Failure Mode Analysis, Onboard Real-Time Latency, Uncut Video Evidence]
+what_wins:
+  - "Closed-loop real-world physical robot validation across tens of randomized rollouts with OOD generalization"
+  - "Uncut 1x real-time supplementary video plus systematic Failure Mode Analysis and honest Limitations"
+  - "Explicit onboard compute reporting (Jetson/NUC vs offline GPU), control frequency (Hz), inference latency (ms), and safety e-stop"
+fatal_anti_patterns:
+  - "Simulation-only evaluation (MuJoCo/Isaac/PyBullet) without physical hardware validation or calibrated sim-to-real correlation"
+  - "Cherry-picked 3-5 trial highlight reel reporting 100% success without variance, OOD tests, or failure-mode taxonomy"
+  - "Missing mandatory Limitations section (RSS desk reject) or embedding external URLs during initial review (RSS forbidden)"
+  - "Omitting onboard inference latency, control rate (Hz), or safety constraints while claiming real-time robotic deployment"
+  - "Hallucinated references (CoRL/ICRA automated GPTZero screening -> desk reject or fee-forfeited withdrawal)"
+domain_method_checks:
+  - "Verify IEEE RAS 2025 soft double-anonymous compliance (ICRA 2026, T-RO, RA-L) and 270-day J2C window"
+  - "Verify video size/duration hard caps (ICRA <=20MB/180s, IROS <=10MB/180s, CoRL <=250MB)"

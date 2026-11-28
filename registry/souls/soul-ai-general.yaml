@@ -1,0 +1,18 @@
+id: soul-ai-general
+name: Broad Artificial Intelligence (Symbolic, Planning, Agents, Applied AI)
+rubric:
+  axes: [Significance, Justification, Evaluation Quality, Reproducibility]
+  scale: "1-8 or 1-9"
+review_dimensions: [Problem Significance, Method Justification, Classical & Modern Baselines, Clarity]
+what_wins:
+  - "Crystal-clear first two pages surviving aggressive Phase-1 triage"
+  - "Bridging symbolic/structured/multi-agent AI principles with modern learning systems"
+  - "Honest positioning against both classical AI baselines and contemporary neural methods"
+fatal_anti_patterns:
+  - "Obscure motivation or sloppy formatting in pages 1-2 leading to immediate Phase-1 summary rejection without rebuttal"
+  - "Pure deep-learning heuristic ignoring established symbolic/planning/KRR baselines"
+  - "Recycling a recent top-ML rejection without addressing prior reviewer critiques (exposed under mandatory 12-month rejection history)"
+  - "Expecting major new experiments during a narrow 1-page or 72-hour factual rebuttal window"
+domain_method_checks:
+  - "Verify mathematical equations, table arithmetic, and adjacent literature against automated AI-assisted review checks"
+  - "Check compliance with strict LaTeX package blacklists and compressed reference page limits"

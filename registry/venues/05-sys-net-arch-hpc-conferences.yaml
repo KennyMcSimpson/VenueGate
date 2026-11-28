@@ -1,0 +1,728 @@
+venues:
+  - id: sosp
+    name: SOSP
+    full_name: ACM Symposium on Operating Systems Principles
+    kind: conference
+    domain: systems-os
+    tier: S
+    aliases: [sosp2025, sosp2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: os, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigplan
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      cadence: annual
+      rebuttal: author_response
+      shepherding: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sigops.org/s/conferences/sosp/2026/cfp.html"
+
+  - id: osdi
+    name: OSDI
+    full_name: USENIX Symposium on Operating Systems Design and Implementation
+    kind: conference
+    domain: systems-os
+    tier: S
+    aliases: [osdi26, osdi2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: os, icore_2026: "A*" }
+    publisher: pub-usenix
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: usenix-2020-09
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      anonymize_open_source_system_name: true
+    review_process:
+      platform: hotcrp
+      rebuttal: none_abolished_osdi26
+      major_revision: none_replaced_by_heavyweight_shepherding
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.usenix.org/conference/osdi26/call-for-papers"
+
+  - id: nsdi
+    name: NSDI
+    full_name: USENIX Symposium on Networked Systems Design and Implementation
+    kind: conference
+    domain: systems-net
+    tier: S
+    aliases: [nsdi26, nsdi2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: networks, icore_2026: "A*" }
+    publisher: pub-usenix
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: usenix-2020-09
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [ethics]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_spring_fall
+      rebuttal: none
+      major_revision: one_shot_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.usenix.org/conference/nsdi26/call-for-papers"
+
+  - id: sigcomm
+    name: SIGCOMM
+    full_name: ACM SIGCOMM Conference on Data Communication
+    kind: conference
+    domain: systems-net
+    tier: S
+    aliases: [sigcomm2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: networks, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [ethics]
+    review_process:
+      platform: hotcrp
+      shepherding: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conferences.sigcomm.org/sigcomm/2026/cfp.html"
+
+  - id: eurosys
+    name: EuroSys
+    full_name: European Conference on Computer Systems
+    kind: conference
+    domain: systems-os
+    tier: S
+    aliases: [eurosys2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: os, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigplan
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_spring_fall
+      rebuttal: author_response
+      major_revision: one_shot_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.eurosys.org/cfp.html"
+
+  - id: acm-sigops-atc
+    name: ACM SIGOPS ATC
+    full_name: ACM SIGOPS Annual Technical Conference (successor to retired USENIX ATC)
+    kind: conference
+    domain: systems-os
+    tier: S
+    aliases: [atc, usenix-atc, atc2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: os, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: two_col_10pt_7x9
+      columns: 2
+      page_limit: 12
+      short_page_limit: 6
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_extended_abstract_2p: true
+    review_process:
+      platform: hotcrp
+      two_stage_triage_via_2p_extended_abstract: true
+    soul_delta:
+      notes:
+        - "USENIX retired ATC after ATC '25; ACM SIGOPS took over for ATC 2026 with mandatory 2-page extended abstract bundled at submission."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sigops.org/s/conferences/atc/2026/cfp.html"
+
+  - id: fast
+    name: FAST
+    full_name: USENIX Conference on File and Storage Technologies
+    kind: conference
+    domain: systems-storage
+    tier: A
+    aliases: [fast26, fast2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: os, icore_2026: "A*" }
+    publisher: pub-usenix
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: usenix-2020-09
+      columns: 2
+      page_limit: 12
+      short_page_limit: 6
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_spring_fall_2026
+      major_revision: one_shot_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.usenix.org/conference/fast26/call-for-papers"
+
+  - id: asplos
+    name: ASPLOS
+    full_name: ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+    kind: conference
+    domain: systems-arch
+    tier: S
+    aliases: [asplos2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: arch, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigplan
+      columns: 2
+      page_limit: 11
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_2026
+      rebuttal: ~800_words_soft_cap
+      major_revision: allowed_plus_2p
+      consecutive_cycle_resubmit_ban: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.asplos-conference.org/asplos2026/call-for-papers/"
+
+  - id: isca
+    name: ISCA
+    full_name: International Symposium on Computer Architecture
+    kind: conference
+    domain: systems-arch
+    tier: S
+    aliases: [isca2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: arch, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 11
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+      forbid_et_al_in_refs: true
+    review_process:
+      platform: hotcrp
+      rebuttal: 2_weeks_revision_window
+    soul_delta:
+      notes:
+        - "Template alternates by sponsor: ACM in 2025 -> IEEEtran in 2026; References must list ALL authors (no et al.)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://iscaconf.org/isca2026/"
+
+  - id: micro
+    name: MICRO
+    full_name: IEEE/ACM International Symposium on Microarchitecture
+    kind: conference
+    domain: systems-arch
+    tier: S
+    aliases: [micro59, micro2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: arch, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 11
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      forbid_et_al_in_refs: true
+    review_process:
+      platform: hotcrp
+      rebuttal: 2_weeks_window
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.microarch.org/micro59/cfp.php"
+
+  - id: hpca
+    name: HPCA
+    full_name: IEEE International Symposium on High-Performance Computer Architecture
+    kind: conference
+    domain: systems-arch
+    tier: A
+    aliases: [hpca2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: arch, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+      forbid_et_al_in_refs: true
+    review_process:
+      platform: hotcrp
+      rebuttal: 1_to_2_weeks_window
+    soul_delta:
+      notes:
+        - "Expanded from 11 pages (HPCA 2025) to 12 pages in HPCA 2026; References must list all authors (no et al.)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://hpca-conf.org/2026/"
+
+  - id: sc
+    name: SC
+    full_name: International Conference for High Performance Computing, Networking, Storage and Analysis
+    kind: conference
+    domain: systems-hpc
+    tier: S
+    aliases: [sc26, supercomputing]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: hpc, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 10
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      mandatory_sections: [artifact_description]
+    review_process:
+      rebuttal: author_response
+      mandatory_blind_ad_appendix_at_submission: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sc26.supercomputing.org"
+
+  - id: ppopp
+    name: PPoPP
+    full_name: ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming
+    kind: conference
+    domain: systems-hpc
+    tier: A
+    aliases: [ppopp26, ppopp2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigplan
+      columns: 2
+      page_limit: 10
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      forbid_et_al_in_refs: true
+    review_process:
+      platform: hotcrp
+      rebuttal: short_window
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ppopp26.sigplan.org/track/PPoPP-2026-papers"
+
+  - id: mlsys
+    name: MLSys
+    full_name: Conference on Machine Learning and Systems
+    kind: conference
+    domain: systems-mlsys
+    tier: S
+    aliases: [mlsys2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-os-net-arch-hpc, soul-ml-empirical]
+    openreview_venue_id: MLSys.org/2026/Conference
+    hard_gates:
+      template: mlsys2026
+      columns: 2
+      page_limit: 10
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: openreview
+      rebuttal: openreview_interactive
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://mlsys.org/Conferences/2026/CallForPapers"
+
+  - id: mobicom
+    name: MobiCom
+    full_name: ACM International Conference on Mobile Computing and Networking
+    kind: conference
+    domain: systems-mobile
+    tier: A
+    aliases: [mobicom2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: mobile, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      max_lines_per_column: 55
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_summer_winter
+      rebuttal: max_500_words_factual_only
+      shepherding: mandatory
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sigmobile.org/mobicom/2026/"
+
+  - id: mobisys
+    name: MobiSys
+    full_name: ACM International Conference on Mobile Systems, Applications, and Services
+    kind: conference
+    domain: systems-mobile
+    tier: A
+    aliases: [mobisys2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: mobile, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      rebuttal: max_500_words_factual_only
+      shepherding: mandatory
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sigmobile.org/mobisys/2026/call_for_papers/"
+
+  - id: infocom
+    name: INFOCOM
+    full_name: IEEE International Conference on Computer Communications
+    kind: conference
+    domain: systems-net
+    tier: A
+    aliases: [ieee-infocom, infocom2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 9
+      ref_page_limit: 1
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      platform: edas
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://infocom2026.ieee-infocom.org/"
+
+  - id: imc
+    name: IMC
+    full_name: ACM Internet Measurement Conference
+    kind: conference
+    domain: systems-net
+    tier: A
+    aliases: [imc2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: measurement, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 13
+      short_page_limit: 6
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [ethics, data_availability]
+    review_process:
+      platform: hotcrp
+      rebuttal: none_2026_short_rebuttal_planned_2027
+      shepherding: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conferences.sigcomm.org/imc/2026/cfp/"
+
+  - id: sigmetrics
+    name: SIGMETRICS
+    full_name: ACM SIGMETRICS / POMACS (Measurement and Modeling of Computer Systems)
+    kind: conference
+    domain: systems-measurement
+    tier: A
+    aliases: [pomacs, sigmetrics2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: measurement, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 20
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      cadence: 3_rolling_deadlines_pomacs
+      rebuttal: none
+      major_revision: one_shot_resubmit
+      reject_embargo_months: 12
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sigmetrics.org/sigmetrics2026/"
+
+  - id: dac
+    name: DAC
+    full_name: ACM/IEEE Design Automation Conference
+    kind: conference
+    domain: systems-eda
+    tier: A
+    aliases: [dac2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: eda, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 6
+      ref_page_limit: 1
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.dac.com/"
+
+  - id: iccad
+    name: ICCAD
+    full_name: IEEE/ACM International Conference on Computer-Aided Design
+    kind: conference
+    domain: systems-eda
+    tier: A
+    aliases: [iccad2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: eda, icore_2026: A }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 8
+      ref_page_limit: 1
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+    review_process:
+      platform: softconf
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://iccad.com/"
+
+  - id: rtss
+    name: RTSS
+    full_name: IEEE Real-Time Systems Symposium
+    kind: conference
+    domain: systems-realtime
+    tier: A
+    aliases: [rtss2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: embedded, icore_2026: A }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 11
+      camera_ready_page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: 5_day_window
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.rtss.org/"
+
+  - id: emsoft
+    name: EMSOFT
+    full_name: International Conference on Embedded Software (ESWEEK Journal Track)
+    kind: conference
+    domain: systems-realtime
+    tier: A
+    aliases: [emsoft2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: embedded, icore_2026: A }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 12
+      page_count_policy: all_inclusive
+      blinding: double_blind
+    review_process:
+      journal_track: "Alternates by year: ACM TECS 20p (2025) -> IEEE TCAD 12p all-inclusive (2026)"
+      rebuttal: two_stage_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://esweek.org/"
+
+  - id: rtas
+    name: RTAS
+    full_name: IEEE Real-Time and Embedded Technology and Applications Symposium
+    kind: conference
+    domain: systems-realtime
+    tier: A
+    aliases: [rtas2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: embedded, icore_2026: A }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 11
+      camera_ready_page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: 5_day_window_plus_shepherding
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.rtas.org/"
+
+  - id: sensys
+    name: SenSys
+    full_name: ACM/IEEE International Conference on Embedded AI and Sensing Systems (merged SenSys/IPSN/IoTDI 2026)
+    kind: conference
+    domain: systems-mobile
+    tier: A
+    aliases: [sensys2026, ipsn, iotdi]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: mobile, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      short_page_limit: 6
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+    review_process:
+      cadence: 2_deadlines_2026
+      shepherding: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sensys.acm.org/2026/"
+
+  - id: hpdc
+    name: HPDC
+    full_name: ACM International Symposium on High-Performance Parallel and Distributed Computing
+    kind: conference
+    domain: systems-hpc
+    tier: A
+    aliases: [hpdc2026]
+    rankings: { ccf_2022: B, ccf_2026: A, csrankings: hpc, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 11
+      camera_ready_page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: none
+    soul_delta:
+      notes:
+        - "Promoted from CCF-B to CCF-A in CCF 7th edition (March 2026)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://hpdc.sci.utah.edu/2026/"
+
+  - id: ics
+    name: ICS
+    full_name: ACM International Conference on Supercomputing
+    kind: conference
+    domain: systems-hpc
+    tier: A
+    aliases: [ics2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: hpc, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 11
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+    review_process:
+      cadence: 2_cycles_2026
+      rebuttal: 3_day_window
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dipsa-qub.github.io/ICS2026-webpage/"

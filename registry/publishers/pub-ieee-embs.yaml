@@ -1,0 +1,8 @@
+id: pub-ieee-embs
+extends: pub-ieee-pspb
+name: IEEE Engineering in Medicine and Biology Society
+hard_gates:
+  blinding: single_blind
+  mandatory_sections: [irb_statement]
+review_process:
+  major_revision: allowed_limited

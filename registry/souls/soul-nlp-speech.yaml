@@ -1,0 +1,19 @@
+id: soul-nlp-speech
+name: Natural Language Processing, Computational Linguistics & Speech Processing
+rubric:
+  axes: [Soundness, Excitement, Overall Assessment, Reproducibility, Ethics]
+  scale: "1-5 (0.5 step ARR) or 4-tier speech"
+review_dimensions: [Soundness, Excitement/Insight, Error Analysis, Statistical & Listening Rigor]
+what_wins:
+  - "Deep mechanistic, linguistic, or diagnostic error analysis explaining why methods succeed or fail"
+  - "Cross-model-family scaling evidence with explicit token/compute cost tradeoffs"
+  - "For speech: blind human listening tests (MOS + 95% CI, MUSHRA, ABX) plus working anonymous side-by-side audio demo page"
+fatal_anti_patterns:
+  - "Missing mandatory Limitations section (instant non-appealable ARR desk reject) or stuffing core results into Limitations"
+  - "Hallucinated references (>=1 fabricated title or >=3 severely mismatched author lists trigger automated 2026 ACL/EMNLP desk reject)"
+  - "English-only evaluation brushed off with one generic sentence, or missing inter-annotator agreement (Cohen's kappa / Krippendorff's alpha) on new corpora"
+  - "Speech generation/enhancement reporting only objective proxies (PESQ/UTMOS) without human MOS + 95% CI or with broken/deanonymized audio demo links"
+  - "Offline giant speech models with RTF >> 1.0 omitting complexity, MACs, or streaming lookahead latency"
+domain_method_checks:
+  - "Audit LLM pretraining benchmark contamination and paired bootstrap / significance tests"
+  - "Verify 4+1 page wall compliance for Interspeech/ICASSP and preprint anonymity window status"

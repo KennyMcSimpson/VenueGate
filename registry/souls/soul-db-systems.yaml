@@ -1,0 +1,19 @@
+id: soul-db-systems
+name: Database Systems, Data Management & Query Processing
+rubric:
+  axes: [Originality, Significance, Technical Soundness, Experimental Evaluation, Reproducibility]
+  scale: "Accept / Minor / Major (One-Shot) / Reject"
+review_dimensions: [Real Engine Prototype, Benchmark Realism, Scalability & Out-of-Core, Profiling Breakdown, Artifact Availability]
+what_wins:
+  - "Real prototype integrated into production engines (PostgreSQL, DuckDB, RocksDB, Spark) evaluated on real hardware clusters"
+  - "Skewed, realistic workloads (JOB/IMDB, TPC-DS, high-contention TPC-C, Zipfian YCSB) with CPU/IO/Lock profiling breakdowns"
+  - "Reproducible artifact archive meeting SIGMOD ARI or PVLDB Artifact Availability standards"
+fatal_anti_patterns:
+  - "Toy Python cost/network simulator replacing real engine implementation and real storage/network measurements"
+  - "Evaluating solely on small in-memory uniform TPC-H without testing data skew, out-of-core spills, or scale-up/out inflection points"
+  - "Learned index or vector DB papers benchmarked only on static read-only workloads while hiding dynamic insert/delete and build overhead"
+  - "End-to-end speedup numbers without CPU/Memory/Disk/Lock breakdown (hiding language gap such as C++ vs Python)"
+  - "Withdrawing a PVLDB paper after receiving Revision (triggers automatic 12-month embargo identical to rejection)"
+domain_method_checks:
+  - "Verify dynamic update throughput and tail latency (P99) under concurrent contention"
+  - "Distinguish PVLDB (monthly 12-round single-blind) from VLDB Journal (multi-round Springer journal)"

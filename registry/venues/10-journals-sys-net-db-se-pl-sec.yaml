@@ -1,0 +1,440 @@
+venues:
+  - id: acm-tocs
+    name: ACM TOCS
+    full_name: ACM Transactions on Computer Systems
+    kind: journal
+    domain: systems-journal
+    tier: A
+    aliases: [tocs]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tocs"
+
+  - id: acm-tods
+    name: ACM TODS
+    full_name: ACM Transactions on Database Systems
+    kind: journal
+    domain: db-journal
+    tier: A
+    aliases: [tods]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-db-systems, soul-crypto-theory-cs]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: double_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tods"
+
+  - id: acm-tos
+    name: ACM TOS
+    full_name: ACM Transactions on Storage
+    kind: journal
+    domain: systems-journal
+    tier: A
+    aliases: [tos]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tos"
+
+  - id: vldbj
+    name: VLDB Journal
+    full_name: The VLDB Journal (Springer; distinct from PVLDB)
+    kind: journal
+    domain: db-journal
+    tier: A
+    aliases: [vldb-journal]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-db-systems]
+    hard_gates:
+      template: svjour3
+      blinding: single_blind
+      conference_extension_policy: "Requires >=30% significant new content beyond conference version plus standalone differences document."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://link.springer.com/journal/778"
+
+  - id: ieee-ton
+    name: IEEE/ACM TON
+    full_name: IEEE/ACM Transactions on Networking
+    kind: journal
+    domain: systems-net-journal
+    tier: A
+    aliases: [ton]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 16
+      free_page_limit: 10
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/loi/ton"
+
+  - id: ieee-jsac
+    name: IEEE JSAC
+    full_name: IEEE Journal on Selected Areas in Communications
+    kind: journal
+    domain: systems-net-journal
+    tier: A
+    aliases: [jsac]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 13
+      free_page_limit: 10
+      revision_page_limit: 16
+      mopc_usd_per_page: 220
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    review_process:
+      submission_mode: special_issue_cfp_only_no_unsolicited_queue
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.comsoc.org/publications/journals/ieee-jsac"
+
+  - id: ieee-tmc
+    name: IEEE TMC
+    full_name: IEEE Transactions on Mobile Computing
+    kind: journal
+    domain: systems-net-journal
+    tier: A
+    aliases: [tmc]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 14
+      blinding: single_blind_optional_double
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tm"
+
+  - id: ieee-tpds
+    name: IEEE TPDS
+    full_name: IEEE Transactions on Parallel and Distributed Systems
+    kind: journal
+    domain: systems-journal
+    tier: A
+    aliases: [tpds]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 16
+      blinding: single_blind_optional_double
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/td"
+
+  - id: ieee-tc
+    name: IEEE TC
+    full_name: IEEE Transactions on Computers
+    kind: journal
+    domain: systems-arch-journal
+    tier: A
+    aliases: [tc]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 14
+      blinding: single_blind
+    soul_delta:
+      notes:
+        - "IEEE CS explicitly lists TC as strict single-blind (no double-blind option)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tc"
+
+  - id: ieee-tcad
+    name: IEEE TCAD
+    full_name: IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems
+    kind: journal
+    domain: systems-eda-journal
+    tier: A
+    aliases: [tcad]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 14
+      free_page_limit: 9
+      mopc_usd_per_page: 175
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [ai_disclosure]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ieee-ceda.org/publications/tcad"
+
+  - id: acm-taco
+    name: ACM TACO
+    full_name: ACM Transactions on Architecture and Code Optimization
+    kind: journal
+    domain: systems-arch-journal
+    tier: A
+    aliases: [taco]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-os-net-arch-hpc, soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      blinding: double_blind
+    review_process:
+      major_revision: max_two_revisions_fast_convergence
+      journal_first_partner: HiPEAC
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/taco"
+
+  - id: ieee-tse
+    name: IEEE TSE
+    full_name: IEEE Transactions on Software Engineering
+    kind: journal
+    domain: se-journal
+    tier: S
+    aliases: [tse]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-se-empirical]
+    hard_gates:
+      page_limit: 16
+      free_page_limit: 12
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      journal_first_partner: "ICSE/FSE (>=70% original content; conference extensions and SLRs ineligible)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/ts"
+
+  - id: acm-tosem
+    name: ACM TOSEM
+    full_name: ACM Transactions on Software Engineering and Methodology
+    kind: journal
+    domain: se-journal
+    tier: S
+    aliases: [tosem]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      recommended_page_limit: 45
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      journal_first_partner: "ICSE/FSE (>=70% original content)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tosem"
+
+  - id: ieee-tsc
+    name: IEEE TSC
+    full_name: IEEE Transactions on Services Computing
+    kind: journal
+    domain: se-journal
+    tier: A
+    aliases: [tsc]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-se-empirical, soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 14
+      free_page_limit: 12
+      blinding: single_blind_optional_double
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/sc"
+
+  - id: acm-toplas
+    name: ACM TOPLAS
+    full_name: ACM Transactions on Programming Languages and Systems
+    kind: journal
+    domain: pl-journal
+    tier: A
+    aliases: [toplas]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/toplas"
+
+  - id: emse
+    name: EMSE
+    full_name: Empirical Software Engineering (Springer)
+    kind: journal
+    domain: se-journal
+    tier: A
+    aliases: [springer-emse]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: svjour3
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      registered_reports_stage1_ipa: true
+      open_science_badge: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://link.springer.com/journal/10664"
+
+  - id: acm-tois
+    name: ACM TOIS
+    full_name: ACM Transactions on Information Systems
+    kind: journal
+    domain: dm-ir-journal
+    tier: A
+    aliases: [tois]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-dm-ir-recsys]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      blinding: double_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tois"
+
+  - id: ieee-tifs
+    name: IEEE TIFS
+    full_name: IEEE Transactions on Information Forensics and Security
+    kind: journal
+    domain: security-journal
+    tier: S
+    aliases: [tifs]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-sps
+    souls: [soul-security-privacy]
+    hard_gates:
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security"
+
+  - id: ieee-tdsc
+    name: IEEE TDSC
+    full_name: IEEE Transactions on Dependable and Secure Computing
+    kind: journal
+    domain: security-journal
+    tier: S
+    aliases: [tdsc]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-security-privacy]
+    hard_gates:
+      page_limit: 14
+      blinding: single_blind
+    soul_delta:
+      notes:
+        - "IEEE CS explicitly lists TDSC as strict single-blind (no double-blind option)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tq"
+
+  - id: acm-tops
+    name: ACM TOPS
+    full_name: ACM Transactions on Privacy and Security (formerly TISSEC)
+    kind: journal
+    domain: security-journal
+    tier: A
+    aliases: [tops, tissec]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tops"
+
+  - id: joc
+    name: Journal of Cryptology
+    full_name: Journal of Cryptology (IACR / Springer)
+    kind: journal
+    domain: crypto-journal
+    tier: A
+    aliases: [joc-iacr]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://link.springer.com/journal/145"

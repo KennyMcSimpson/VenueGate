@@ -1,0 +1,361 @@
+venues:
+  - id: cvpr
+    name: CVPR
+    full_name: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+    kind: conference
+    domain: cv-vision
+    tier: S
+    aliases: [cvpr2026, cvpr-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: vision, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: thecvf.com/CVPR/2026/Conference
+    hard_gates:
+      template: cvpr
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rating_scale: "1-5 integer"
+      rebuttal: 1p_pdf_no_external_links
+      findings_track_2026: true
+      compute_reporting_initiative_2026: true
+    soul_delta:
+      fatal_anti_patterns:
+        - "Sneaking external URLs or unrequested new core contributions into the strict 1-page PDF rebuttal"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://cvpr2026.thecvf.com/Conferences/2026/AuthorGuidelines"
+
+  - id: iccv
+    name: ICCV
+    full_name: IEEE/CVF International Conference on Computer Vision
+    kind: conference
+    domain: cv-vision
+    tier: S
+    aliases: [iccv2025]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: vision, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: thecvf.com/ICCV/2025/Conference
+    hard_gates:
+      template: iccv
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_author: 25
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rating_scale: "1-5 integer"
+      rebuttal: 1p_pdf_no_external_links
+      findings_track: true
+      all_authors_must_review: true
+    provenance:
+      edition_verified: "2025"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://iccv2025.thecvf.com/Conferences/2025/AuthorGuidelines"
+
+  - id: eccv
+    name: ECCV
+    full_name: European Conference on Computer Vision
+    kind: conference
+    domain: cv-vision
+    tier: S
+    aliases: [eccv2026, eccv-2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: vision, icore_2026: A }
+    publisher: pub-springer-nature
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: ECVA.net/ECCV/2026/Conference
+    hard_gates:
+      template: llncs
+      columns: 1
+      page_limit: 14
+      page_count_policy: body_only
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rating_scale: "1-6 integer"
+      rebuttal: 1p_pdf_no_external_links
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://eccv2026.ecva.net/submission-policies"
+
+  - id: siggraph
+    name: SIGGRAPH
+    full_name: ACM SIGGRAPH Conference on Computer Graphics and Interactive Techniques
+    kind: conference
+    domain: graphics-vis
+    tier: S
+    aliases: [siggraph2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: graphics, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-graphics-vis]
+    hard_gates:
+      template: acmart_acmtog_2col
+      columns: 2
+      page_limit: 7
+      figures_only_extra_pages: 2
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      preprint_anonymity_window: strict_quiet_period_before_deadline_to_decision
+    review_process:
+      platform: linklings
+      rating_scale: "6-tier categorical"
+      rebuttal: short_written_clarification
+      dual_track: "Journal-Only (unbounded -> ACM TOG) vs Conference/Dual Track (7p + 2p figures-only)"
+      major_revision_to_tog_abolished: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://s2026.siggraph.org"
+
+  - id: siggraph-asia
+    name: SIGGRAPH Asia
+    full_name: ACM SIGGRAPH Conference and Exhibition on Computer Graphics and Interactive Techniques in Asia
+    kind: conference
+    domain: graphics-vis
+    tier: S
+    aliases: [siggraph-asia-2026, sa2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: graphics, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-graphics-vis]
+    hard_gates:
+      template: acmart_acmtog_2col
+      columns: 2
+      page_limit: 7
+      figures_only_extra_pages: 2
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      preprint_anonymity_window: strict_quiet_period_before_deadline_to_decision
+    review_process:
+      platform: linklings
+      rating_scale: "6-tier categorical"
+      rebuttal: short_written_clarification
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://asia.siggraph.org/2026"
+
+  - id: acm-mm
+    name: ACM MM
+    full_name: ACM International Conference on Multimedia
+    kind: conference
+    domain: cv-multimodal
+    tier: S
+    aliases: [acmmm, mm2026, acm-multimedia]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: ACM.org/MM/2026/Conference
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      min_pages: 6
+      page_limit: 8
+      ref_page_limit: 2
+      page_count_policy: body_only
+      forbid_appendix: true
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rating_scale: "1-6 underlying score"
+      rebuttal: text_5000_chars_no_external_links
+    soul_delta:
+      fatal_anti_patterns:
+        - "Disguising a single-modality CV paper as multimodal (fails modality ablation test at ACM MM)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.acmmm.org"
+
+  - id: miccai
+    name: MICCAI
+    full_name: International Conference on Medical Image Computing and Computer Assisted Intervention
+    kind: conference
+    domain: medai-imaging
+    tier: S
+    aliases: [miccai2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: A }
+    publisher: pub-springer-nature
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      template: llncs
+      columns: 1
+      page_limit: 8
+      ref_page_limit: 2
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [paper_checklist, irb_statement]
+      supplementary_multimedia_only_2025: true
+    ai_policy:
+      disclosure_location: Word/sentence grammar polishing only; paragraph-level LLM prose generation explicitly prohibited
+    review_process:
+      platform: cmt
+      rating_scale: "1-6 discrete integer"
+      rebuttal: text_3000_chars_strictly_no_new_experiments
+      early_accept_triage: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conferences.miccai.org/2026/"
+
+  - id: wacv
+    name: WACV
+    full_name: IEEE/CVF Winter Conference on Applications of Computer Vision
+    kind: conference
+    domain: cv-vision
+    tier: A
+    aliases: [wacv2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: A }
+    publisher: pub-ieee-pspb
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: thecvf.com/WACV/2026/Conference
+    hard_gates:
+      template: wacv
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rating_scale: "1-5 integer"
+      rebuttal: round1_rnr_only_1p_pdf_round2_no_rebuttal
+      two_round_review: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://wacv2026.thecvf.com/Conferences/2026/AuthorGuidelines"
+
+  - id: 3dv
+    name: 3DV
+    full_name: International Conference on 3D Vision
+    kind: conference
+    domain: cv-vision
+    tier: A
+    aliases: [3dv2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: B }
+    publisher: pub-ieee-pspb
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: 3DV/2026/Conference
+    hard_gates:
+      template: cvpr_3dv
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://3dvconf.github.io/2026/author-guidelines/"
+
+  - id: bmvc
+    name: BMVC
+    full_name: British Machine Vision Conference
+    kind: conference
+    domain: cv-vision
+    tier: A
+    aliases: [bmvc2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: null, icore_2026: B }
+    publisher: pub-open-academic
+    souls: [soul-cv-multimodal]
+    openreview_venue_id: BMVA.org/BMVC/2026/Conference
+    hard_gates:
+      template: bmvc2k
+      columns: 1
+      page_limit: 14
+      page_count_policy: body_only
+      blinding: double_blind
+      check_retracted_datasets: true
+    review_process:
+      platform: openreview
+      rebuttal: openreview_text_response
+      ac_review_rating_system: true
+    soul_delta:
+      notes:
+        - "Expanded from 9 pages (BMVC 2025) to 14 single-column pages in BMVC 2026."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://bmvc2026.bmva.org/authors/author-guidelines/"
+
+  - id: ieee-vr
+    name: IEEE VR
+    full_name: IEEE Conference on Virtual Reality and 3D User Interfaces
+    kind: conference
+    domain: graphics-vis
+    tier: A
+    aliases: [vr, ieeevr, ieee-vr-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: visualization, icore_2026: "A*" }
+    publisher: pub-ieee-cs
+    souls: [soul-graphics-vis, soul-hci-education]
+    hard_gates:
+      template: ieee_vgtc_tvcg
+      columns: 2
+      min_pages: 4
+      page_limit: 9
+      ref_page_limit: 2
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: two_stage_revision_shepherding
+      journal_track: IEEE_TVCG_special_issue
+    soul_delta:
+      fatal_anti_patterns:
+        - "Underpowered VR user study missing counterbalancing, IRB, or cybersickness (SSQ) metrics"
+        - "Missing high-framerate real-device demo video or forcing desktop techniques into VR without 3D immersion gain"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ieeevr.org/2026/"
+
+  - id: eurographics
+    name: Eurographics
+    full_name: Annual Conference of the European Association for Computer Graphics
+    kind: conference
+    domain: graphics-vis
+    tier: A
+    aliases: [eg, eg2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: graphics, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-graphics-vis]
+    hard_gates:
+      template: cgf_eg
+      columns: 2
+      recommended_page_limit: 10
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: 1_week_plus_conditional_accept_2nd_cycle
+      journal_track: Computer_Graphics_Forum
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://eg2026.github.io/"

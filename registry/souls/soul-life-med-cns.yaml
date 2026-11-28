@@ -1,0 +1,19 @@
+id: soul-life-med-cns
+name: Interdisciplinary Flagships (Nature, Science, Cell, NEJM, The Lancet)
+rubric:
+  axes: [Conceptual/Mechanistic Breakthrough, Cross-Disciplinary Significance, Methodological & Statistical Rigor, Reporting Checklist Compliance, Code/Data Reproducibility]
+  scale: "Editorial Desk Triage (~70-85%) + Multi-Round Specialist Review"
+review_dimensions: [Paradigm/Mechanistic Advance, Orthogonal Venue Fit, External/Prospective Validation, Reporting Summary & Pre-Registration, Open Code & Data]
+what_wins:
+  - "Conceptual cross-disciplinary breakthrough (Nature/Science), closed mechanistic causality (Cell), universal validated tool with peer-executed code (Nature Methods), or practice-changing pre-registered clinical trial (NEJM/Lancet)"
+  - "Complete compliance with Reporting Summary, MDAR, STAR Methods / KRT, CONSORT/STROBE/PRISMA, and durable code/data repositories"
+  - "Honest effect-size reporting, multi-cohort external validation, and zero pseudoreplication"
+fatal_anti_patterns:
+  - "Incremental benchmark SOTA chasing or narrow conference paper extension submitted to Nature/Science/NMI (immediate editorial desk reject)"
+  - "Orthogonal venue mismatch: submitting a pure method paper without universal adoption/fair SOTA benchmark to Nature Methods, or submitting a purely descriptive correlation without causal mechanism to Cell / Nature Neuroscience"
+  - "Pseudoreplication (treating correlated cells/trials/epochs from one subject as independent N) or missing statistical power/pre-registration (NEJM/Lancet)"
+  - "Refusing code/data availability for peer verification or omitting Nature Reporting Summary / MDAR / STAR Methods Key Resources Table"
+  - "Clinical trial paper lacking protocol, SAP, CONSORT diagram, or Lancet 'Research in context' panel"
+domain_method_checks:
+  - "Verify strict word/figure/abstract ceilings (Nature/NMI ~3500w/150w abstract/<=6 displays; NEJM <=2700w)"
+  - "Verify clinical pre-registration ID (ClinicalTrials.gov / ISRCTN) and IRB/ethical approval"

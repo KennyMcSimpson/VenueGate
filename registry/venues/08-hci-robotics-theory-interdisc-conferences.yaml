@@ -1,0 +1,473 @@
+venues:
+  - id: chi
+    name: CHI
+    full_name: ACM CHI Conference on Human Factors in Computing Systems
+    kind: conference
+    domain: hci-chi
+    tier: S
+    aliases: [chi2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: hci, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education]
+    hard_gates:
+      template: acmart_manuscript_taps
+      columns: 1
+      word_limit: 12000
+      short_word_limit: 5000
+      blinding: double_blind
+      mandatory_alt_text_accessibility: true
+    review_process:
+      platform: pcs
+      rating_scale: "5-tier categorical (A / A-RR / RR / RR-X / X)"
+      rebuttal: 5_week_revise_and_resubmit_round2
+      assisted_desk_reject: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://chi2026.acm.org/"
+
+  - id: uist
+    name: UIST
+    full_name: ACM Symposium on User Interface Software and Technology
+    kind: conference
+    domain: hci-chi
+    tier: S
+    aliases: [uist2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: hci, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 10
+      short_page_limit: 5
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: pcs
+      rating_scale: "1.0-5.0 continuous"
+      rebuttal: text_response_plus_conditional_accept
+    soul_delta:
+      notes:
+        - "UIST 2026 returned to double-column sigconf with hard 10-page / 5-page limits and anonymous video figure."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://uist.acm.org/2026/"
+
+  - id: cscw
+    name: CSCW (PACMHCI)
+    full_name: ACM Conference on Computer-Supported Cooperative Work and Social Computing
+    kind: conference
+    domain: hci-chi
+    tier: A
+    aliases: [pacmhci, cscw2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: hci, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: double_blind
+    review_process:
+      cadence: fixed_2026_transitioning_to_rolling_2027
+      major_revision: spc_pc_triage_then_major_minor
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://cscw.acm.org/2026/"
+
+  - id: imwut
+    name: UbiComp / IMWUT
+    full_name: Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies
+    kind: conference
+    domain: hci-chi
+    tier: A
+    aliases: [ubicomp, imwut2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: hci, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education, soul-os-net-arch-hpc]
+    hard_gates:
+      template: acmart_acmlarge
+      columns: 1
+      blinding: double_blind
+    review_process:
+      cadence: quarterly_4_rounds_journalized
+      major_revision: journal_minor_and_major_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ubicomp.org/ubicomp-iswc-2026/"
+
+  - id: ieee-vis
+    name: IEEE VIS (TVCG)
+    full_name: IEEE Visualization and Visual Analytics Conference (TVCG Special Issue)
+    kind: conference
+    domain: graphics-vis
+    tier: S
+    aliases: [vis, vis2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: visualization, icore_2026: "A*" }
+    publisher: pub-ieee-cs
+    souls: [soul-graphics-vis]
+    hard_gates:
+      template: ieee_tvcg
+      columns: 2
+      page_limit: 9
+      ref_page_limit: 2
+      page_count_policy: body_only
+      blinding: author_optional_double_blind
+    review_process:
+      platform: pcs
+      rating_scale: "1-5 integer (borderline 3 discouraged)"
+      major_revision: 2_phase_4_week_minor_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ieeevis.org/year/2026/"
+
+  - id: rss
+    name: RSS
+    full_name: Robotics Science and Systems
+    kind: conference
+    domain: robotics
+    tier: S
+    aliases: [rss2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: robotics, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-robotics]
+    hard_gates:
+      template: rss_2col
+      columns: 2
+      recommended_page_limit: 8
+      blinding: double_blind
+      mandatory_sections: [limitations]
+      forbid_external_links_in_review: true
+    review_process:
+      rebuttal: 3_week_rebuttal_for_above_threshold
+      planned_2027_shift: "5+1 extended abstract two-stage format"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://roboticsconference.org/"
+
+  - id: icra
+    name: ICRA
+    full_name: IEEE International Conference on Robotics and Automation
+    kind: conference
+    domain: robotics
+    tier: S
+    aliases: [icra2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: robotics, icore_2026: A }
+    publisher: pub-ieee-ras
+    souls: [soul-robotics]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 6
+      page_count_policy: body_only
+      blinding: soft_double_blind
+      video_max_mb: 20
+      video_max_sec: 180
+    review_process:
+      platform: paperplaza
+      rating_scale: "CEB A / B+ / B / B- / C / D / U"
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.ieee-icra.org/"
+
+  - id: iros
+    name: IROS
+    full_name: IEEE/RSJ International Conference on Intelligent Robots and Systems
+    kind: conference
+    domain: robotics
+    tier: A
+    aliases: [iros2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: robotics, icore_2026: A }
+    publisher: pub-ieee-ras
+    souls: [soul-robotics]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 8
+      free_page_limit: 6
+      page_count_policy: all_inclusive
+      max_pdf_mb: 6
+      video_max_mb: 10
+      video_max_sec: 180
+    review_process:
+      platform: paperplaza
+      rating_scale: "CEB A-D/U"
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.ieee-iros.org/"
+
+  - id: corl
+    name: CoRL
+    full_name: Conference on Robot Learning
+    kind: conference
+    domain: robotics
+    tier: S
+    aliases: [corl2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-robotics, soul-ml-empirical]
+    openreview_venue_id: robot-learning.org/CoRL/2026/Conference
+    hard_gates:
+      template: corl
+      columns: 1
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [limitations]
+      video_max_mb: 250
+    review_process:
+      platform: openreview
+      rating_scale: "1-10 integer"
+      rebuttal: public_openreview_discussion
+      automated_citation_scanner: "GPTZero hallucinated-reference desk reject"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.corl.org/"
+
+  - id: stoc
+    name: STOC
+    full_name: ACM Symposium on Theory of Computing
+    kind: conference
+    domain: theory-cs
+    tier: S
+    aliases: [stoc2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: theory, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: theory_1col_11pt
+      columns: 1
+      reading_contract_pages: 12
+      blinding: double_blind
+    review_process:
+      platform: hotcrp
+      rebuttal: none
+      planned_2027_shift: "Returns to single-blind with mandatory arXiv preprint, 20-30m video, and 5-paper author cap"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://acm-stoc.org/stoc2026/"
+
+  - id: focs
+    name: FOCS
+    full_name: IEEE Symposium on Foundations of Computer Science
+    kind: conference
+    domain: theory-cs
+    tier: S
+    aliases: [focs2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: theory, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: theory_1col_11pt
+      columns: 1
+      reading_contract_pages: 10
+      blinding: double_blind
+      mandatory_sections: [ai_disclosure]
+    review_process:
+      platform: hotcrp
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://focs.computer.org/2026/"
+
+  - id: soda
+    name: SODA
+    full_name: ACM-SIAM Symposium on Discrete Algorithms
+    kind: conference
+    domain: theory-cs
+    tier: S
+    aliases: [soda2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: theory, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: theory_1col_11pt
+      columns: 1
+      reading_contract_pages: 10
+      blinding: lightweight_double_blind
+    review_process:
+      platform: hotcrp
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.siam.org/conferences-events/siam-conferences/soda26/"
+
+  - id: lics
+    name: LICS
+    full_name: ACM/IEEE Symposium on Logic in Computer Science
+    kind: conference
+    domain: theory-cs
+    tier: A
+    aliases: [lics2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: logic, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-crypto-theory-cs, soul-pl-formal]
+    hard_gates:
+      template: IEEEtran
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: lightweight_double_blind
+    review_process:
+      rebuttal: 4_day_author_response
+      planned_2027_shift: "Migrates to LIPIcs 22-page single-column format"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://lics.siglog.org/lics26/"
+
+  - id: ismb
+    name: ISMB
+    full_name: Intelligent Systems for Molecular Biology (published in Oxford Bioinformatics)
+    kind: conference
+    domain: medai-bioinfo
+    tier: A
+    aliases: [ismb2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: comp_bio, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      template: oup_bioinformatics
+      columns: 2
+      page_limit: 9
+      abstract_word_limit: 250
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      journal_track: Oxford_Bioinformatics_proceedings_issue
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.iscb.org/ismb2026"
+
+  - id: recomb
+    name: RECOMB
+    full_name: Annual International Conference on Research in Computational Molecular Biology
+    kind: conference
+    domain: medai-bioinfo
+    tier: A
+    aliases: [recomb2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: comp_bio, icore_2026: A }
+    publisher: pub-springer-nature
+    souls: [soul-medai-bioinfo, soul-crypto-theory-cs]
+    hard_gates:
+      template: llncs_or_10pt_1in
+      columns: 1
+      page_limit: 10
+      page_count_policy: body_only
+      blinding: single_blind
+    review_process:
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://recomb.org/recomb2026"
+
+  - id: acm-ec
+    name: ACM EC
+    full_name: ACM Conference on Economics and Computation
+    kind: conference
+    domain: theory-econ
+    tier: A
+    aliases: [ec, ec26, ec2026]
+    rankings: { ccf_2022: B, ccf_2026: null, csrankings: econ, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: ec_acm_1col_10pt
+      columns: 1
+      page_limit: 18
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: 4_to_5_days_2_round_review
+      extended_abstract_1p_option: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ec26.sigecom.org/"
+
+  - id: wine
+    name: WINE
+    full_name: Conference on Web and Internet Economics
+    kind: conference
+    domain: theory-econ
+    tier: A
+    aliases: [wine2026]
+    rankings: { ccf_2022: A, ccf_2026: B, csrankings: econ, icore_2026: A }
+    publisher: pub-springer-nature
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: theory_1col_11pt_to_llncs
+      columns: 1
+      page_limit: 12
+      camera_ready_page_limit: 18
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      rebuttal: 4_day_window
+      extended_abstract_1p_option: true
+    soul_delta:
+      notes:
+        - "Downgraded from CCF-A (2022) to CCF-B in CCF 7th edition (March 2026)."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://wine2026conf.github.io/"
+
+  - id: sigcse
+    name: SIGCSE TS
+    full_name: ACM Technical Symposium on Computer Science Education
+    kind: conference
+    domain: hci-education
+    tier: A
+    aliases: [sigcse-ts, sigcse2026]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: cs_education, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 6
+      ref_page_limit: 1
+      page_count_policy: body_plus_appendix
+      forbid_appendix: true
+      blinding: double_blind
+    review_process:
+      rebuttal: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sigcse2026.sigcse.org/"

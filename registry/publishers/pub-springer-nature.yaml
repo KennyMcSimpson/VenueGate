@@ -1,0 +1,15 @@
+id: pub-springer-nature
+name: Springer Nature / LNCS / Nature Portfolio
+hard_gates:
+  template: llncs
+  columns: 1
+  blinding: single_blind
+ai_policy:
+  authorship_allowed: false
+  copy_editing_disclosure_required: false
+  disclosure_location: Methods or Acknowledgments (Green copy-editing exempt; Amber structuring/viz transparent; Red autonomous results/conclusions forbidden)
+  reviewer_public_llm_forbidden: true
+  summary: "Springer Nature 2024-2026 traffic-light AI framework: language editing allowed; substantial AI use disclosed in Methods; AI-authored results/conclusions and reviewer uploads to public LLMs prohibited."
+review_process:
+  oa_model: hybrid_oa
+  major_revision: allowed

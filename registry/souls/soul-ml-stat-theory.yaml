@@ -1,0 +1,19 @@
+id: soul-ml-stat-theory
+name: Statistical Learning Theory, Probabilistic Inference & Causality
+rubric:
+  axes: [Proof Correctness, Tightness of Bounds, Statistical Rigor, Clarity]
+  scale: "1-10 or CMT discrete"
+review_dimensions: [Theorem Correctness, Minimax Optimality, Assumption Realism, Technical Exportability]
+what_wins:
+  - "Matching upper and lower minimax bounds or genuinely exportable new proof techniques"
+  - "Complete, transparent proof skeleton inside the first 12 pages"
+  - "Sensitivity analysis when causal or probabilistic assumptions (faithfulness, unconfoundedness) are relaxed"
+fatal_anti_patterns:
+  - "Single mathematical gap, unverified approximation step, or hand-waved corner case in a proof"
+  - "Bounds looser by polylog factors than known minimax rates without introducing new mathematical machinery"
+  - "Pure heuristic deep learning tuning lacking probabilistic modeling or theoretical guarantees"
+  - "Causal discovery evaluated solely on low-dimensional synthetic toy graphs under unexamined causal sufficiency"
+  - "Hiding core proof ideas in a 40-page appendix beyond the 12-page reviewer reading contract"
+domain_method_checks:
+  - "Verify every lemma dependency, constant scaling, and edge case"
+  - "Check scalability of Bayesian/kernel/causal baselines against modern variational methods"

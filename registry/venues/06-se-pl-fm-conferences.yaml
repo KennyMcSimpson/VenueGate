@@ -1,0 +1,241 @@
+venues:
+  - id: icse
+    name: ICSE
+    full_name: IEEE/ACM International Conference on Software Engineering
+    kind: conference
+    domain: se-software
+    tier: S
+    aliases: [icse2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: se, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: acmart_sigconf_or_IEEEtran
+      columns: 2
+      page_limit: 10
+      ref_page_limit: 2
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_2026_reverting_to_single_cycle_2027
+      rebuttal: short_clarification
+      major_revision: allowed_plus_1p
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conf.researchr.org/track/icse-2026/icse-2026-research-track"
+
+  - id: fse
+    name: FSE (PACMSE)
+    full_name: ACM International Conference on the Foundations of Software Engineering (PACMSE)
+    kind: conference
+    domain: se-software
+    tier: S
+    aliases: [esec-fse, pacmse, fse2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: se, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 18
+      ref_page_limit: 4
+      revision_page_limit: 20
+      page_count_policy: body_only
+      blinding: heavy_double_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      rebuttal: 4_to_5_days_anonymous
+      major_revision: journal_style_6_to_8_weeks
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conf.researchr.org/track/fse-2026/fse-2026-research-papers"
+
+  - id: ase
+    name: ASE
+    full_name: IEEE/ACM International Conference on Automated Software Engineering
+    kind: conference
+    domain: se-software
+    tier: S
+    aliases: [ase2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: se, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 10
+      ref_page_limit: 2
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      early_reject_2026: true
+      rebuttal: short_clarification
+      major_revision: 4_weeks
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conf.researchr.org/track/ase-2026/ase-2026-research-papers"
+
+  - id: issta
+    name: ISSTA (PACMSE)
+    full_name: ACM SIGSOFT International Symposium on Software Testing and Analysis (PACMSE)
+    kind: conference
+    domain: se-software
+    tier: A
+    aliases: [issta2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: se, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-se-empirical]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 18
+      page_count_policy: body_plus_appendix
+      blinding: double_blind
+      mandatory_sections: [data_availability]
+    review_process:
+      major_revision: 4_weeks_pacmse
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conf.researchr.org/track/issta-2026/issta-2026-research-papers"
+
+  - id: popl
+    name: POPL (PACMPL)
+    full_name: ACM SIGPLAN Symposium on Principles of Programming Languages
+    kind: conference
+    domain: pl-formal
+    tier: S
+    aliases: [popl2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: pl, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 25
+      page_count_policy: body_only
+      blinding: full_double_blind
+    review_process:
+      rebuttal: concise_no_new_theorems_or_experiments
+      major_revision: conditional_accept_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://popl26.sigplan.org"
+
+  - id: pldi
+    name: PLDI (PACMPL)
+    full_name: ACM SIGPLAN Conference on Programming Language Design and Implementation
+    kind: conference
+    domain: pl-formal
+    tier: S
+    aliases: [pldi2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: pl, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 20
+      page_count_policy: body_only
+      blinding: lightweight_double_blind
+      mandatory_artifact_intent_2026: true
+    review_process:
+      rebuttal: 500_words_no_new_experiments
+      major_revision: conditional_accept_revision
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://pldi26.sigplan.org/track/pldi-2026-papers"
+
+  - id: oopsla
+    name: OOPSLA (PACMPL)
+    full_name: ACM SIGPLAN International Conference on Object-Oriented Programming, Systems, Languages, and Applications
+    kind: conference
+    domain: pl-formal
+    tier: S
+    aliases: [oopsla2026, splash]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: pl, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 23
+      revision_page_limit: 25
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      cadence: 2_rolling_rounds_r1_r2
+      rebuttal: author_response
+      major_revision: next_round_rn_plus_1_minor_merged_with_cond_accept
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.splashcon.org/track/splash-2026-oopsla"
+
+  - id: icfp
+    name: ICFP (PACMPL)
+    full_name: ACM SIGPLAN International Conference on Functional Programming
+    kind: conference
+    domain: pl-formal
+    tier: A
+    aliases: [icfp2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: pl, icore_2026: A }
+    publisher: pub-acm-2026
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: acmart_acmsmall
+      columns: 1
+      page_limit: 25
+      experience_report_page_limit: 12
+      page_count_policy: body_only
+      blinding: full_double_blind
+    review_process:
+      rebuttal: 4_day_window
+      major_revision: conditional_3_weeks_cover_letter_mandatory_or_reject
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://icfp26.sigplan.org/track/icfp-2026-icfp-papers"
+
+  - id: cav
+    name: CAV
+    full_name: International Conference on Computer Aided Verification
+    kind: conference
+    domain: pl-formal
+    tier: A
+    aliases: [cav2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: "A*" }
+    publisher: pub-springer-nature
+    souls: [soul-pl-formal]
+    hard_gates:
+      template: llncs
+      columns: 1
+      page_limit: 18
+      short_page_limit: 10
+      camera_ready_page_limit: 20
+      page_count_policy: body_only
+      blinding: double_blind_regular_single_blind_tool
+    review_process:
+      two_stage_triage_2026: true
+      rebuttal: 4_day_window_after_stage2
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://conferences.i-cav.org/2026/call-for-papers/"

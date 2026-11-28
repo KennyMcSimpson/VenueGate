@@ -1,0 +1,19 @@
+id: soul-hci-education
+name: Human-Computer Interaction, Ubiquitous Computing & CS Education
+rubric:
+  axes: [Empirical & Epistemological Rigor, Design Implications, Prototype/Interaction Novelty, Ethics & Accessibility, Contribution-to-Length]
+  scale: "5-tier CHI R&R categorical or 1-5"
+review_dimensions: [User Study Validity, Epistemological Alignment, Design Implications, IRB & Accessibility Compliance, Ecological Validity]
+what_wins:
+  - "Rigorous user study or field deployment yielding actionable Design Implications or durable HCI theory"
+  - "Epistemologically coherent qualitative/quantitative methodology with honest non-boilerplate positionality and IRB ethics"
+  - "For UIST: high-impact novel interaction prototype backed by crisp video demo; for SIGCSE: grounded classroom evidence and transferable lessons"
+fatal_anti_patterns:
+  - "System-only paper with no user study/evaluation, or survey-only paper with shallow 'So what?' Design Implications"
+  - "Epistemological mismatch: mixing Reflexive Thematic Analysis (RTA, Braun & Clarke) with Cohen's kappa / inter-rater reliability (IRR)"
+  - "Underpowered quantitative study (no power analysis, uncorrected multiple testing, unfiltered LLM-generated crowd responses)"
+  - "Missing PDF accessibility tags/Alt-text (CHI mandatory gate) or absent IRB/informed-consent disclosure"
+  - "Pure 'usability evaluation report' (IJHCS/TOCHI desk reject) or tool advertisement lacking transferable educational theory (SIGCSE)"
+domain_method_checks:
+  - "Verify CHI 12,000-word contribution-to-length ratio and UIST 2026 10-page double-column return"
+  - "Verify ecological validity beyond a single 20-minute lab toy task for TOCHI/IJHCS archival journals"

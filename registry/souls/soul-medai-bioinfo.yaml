@@ -1,0 +1,19 @@
+id: soul-medai-bioinfo
+name: Medical Imaging, Biomedical Engineering, Neural Interfaces & Bioinformatics
+rubric:
+  axes: [Methodological Innovation, Leakage-Free Clinical/Biological Validation, Statistical Rigor, Ethics/IRB Compliance, Code Longevity]
+  scale: "1-6 (MICCAI) or Journal Editorial Review"
+review_dimensions: [Patient/Subject Split Isolation, Strong Domain Baselines (nnU-Net), Multi-Center/External Cohort, IRB & De-Identification, Biological/Clinical Significance]
+what_wins:
+  - "Strict patient-level / subject-level / multi-center external validation with zero preprocessing leakage"
+  - "Fair comparison against tuned domain gold standards (nnU-Net for segmentation) with Dice + HD95/NSD + calibration + Wilcoxon/CI"
+  - "Real biological/clinical cohort validation, explicit IRB approval numbers, and containerized persistent-DOI code (>=2 yr maintenance for Bioinformatics)"
+fatal_anti_patterns:
+  - "Patient/subject data leakage: 2D slice-level splits, overlapping sliding-window/epoch splits, or global Z-score/ICA/CSP fitted before train/test split"
+  - "Off-the-shelf deep-learning wrapper (ViT/Mamba/SAM) applied to medical/TCGA/GEO data without imaging physics, batch-effect correction, or biological discovery"
+  - "Medical segmentation failing to benchmark fairly against tuned nnU-Net or reporting mean Dice without CI/Wilcoxon p-values"
+  - "Missing IRB/IACUC committee name, protocol approval code, or HIPAA/GDPR de-identification statement"
+  - "Bioinformatics tool relying solely on simulated data, private/broken web server, or non-runnable GitHub repo lacking persistent DOI and >=2-year availability commitment"
+domain_method_checks:
+  - "Verify IEEE TMI <=10p all-inclusive initial desk-reject wall vs TNSRE <=10p excl-refs Gold OA"
+  - "Verify MICCAI 2025+ multimedia-only supplement limit and no-new-experiments rebuttal prohibition"

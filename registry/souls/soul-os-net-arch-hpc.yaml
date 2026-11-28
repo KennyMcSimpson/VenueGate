@@ -1,0 +1,20 @@
+id: soul-os-net-arch-hpc
+name: Systems, Networking, Architecture, EDA, Real-Time, HPC & MLSys
+rubric:
+  axes: [Overall Merit, Novelty, Technical Soundness, Evaluation Quality, Artifact Readiness]
+  scale: "1-5 or 1-6 HotCRP"
+review_dimensions: [End-to-End Real Workloads, Tail Latency P99/P99.9, Hardware/PPA Overhead, Fault Recovery & Scaling, Artifact Evaluation]
+what_wins:
+  - "End-to-end evaluation on real hardware clusters, testbeds (P4/DPDK/RDMA), or calibrated RTL/silicon models"
+  - "P99/P99.9 tail latency under open-loop load, fault-injection recovery curves, and Roofline % peak hardware utilization"
+  - "MLSys papers demonstrating true wall-clock throughput, memory savings, and GPU kernel efficiency"
+fatal_anti_patterns:
+  - "Toy synthetic microbenchmarks only without end-to-end real workloads or production traces"
+  - "Reporting mean latency while hiding P99/P99.9 tail latency or confusing closed-loop vs open-loop load generators"
+  - "Uncalibrated gem5/GPGPU-Sim/McPAT hardware simulation lacking silicon/RTL validation or area/power/thermal (PPA) costs"
+  - "MLSys submission improving accuracy by +0.5% without real wall-clock speedup (theoretical FLOPs reduction slowing real GPU execution)"
+  - "HPC strong/weak scaling distortion or claiming 100x speedup against untuned strawman without Roofline % peak FLOPs/bandwidth"
+  - "Network/measurement submissions omitting Ethical Issues (Menlo Report/IRB), TCP/BBR fairness, or single-sided deployment incentives"
+domain_method_checks:
+  - "Check EDA/Real-Time: real PDK post-route PPA (DAC/ICCAD/TCAD), worst-case schedulability corner-case proofs (RTSS), real RTOS hardware jitter (RTAS)"
+  - "Check Artifact Description (SC mandatory at submission) and reference et al. prohibition (ISCA/MICRO/HPCA/PPoPP)"

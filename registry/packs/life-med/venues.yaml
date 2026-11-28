@@ -1,0 +1,192 @@
+venues:
+  - id: nature
+    name: Nature
+    full_name: Nature (Nature Portfolio Flagship)
+    kind: journal
+    domain: life-med-cns
+    tier: S
+    aliases: [nature-main]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-life-med-cns]
+    hard_gates:
+      word_limit: 3500
+      abstract_word_limit: 200
+      max_display_items: 6
+      blinding: single_blind_optional_double
+      mandatory_sections: [data_availability]
+      conference_extension_policy: "Does not accept conference paper extensions; requires original cross-disciplinary conceptual advance."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nature.com/nature/for-authors"
+
+  - id: science
+    name: Science
+    full_name: Science (AAAS Flagship)
+    kind: journal
+    domain: life-med-cns
+    tier: S
+    aliases: [science-aaas]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-life-med-cns]
+    hard_gates:
+      word_limit: 4500
+      abstract_word_limit: 125
+      max_display_items: 6
+      blinding: single_blind
+      forbid_ai_generated_images: true
+      mandatory_sections: [data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.science.org/content/page/instructions-preparing-initial-manuscript"
+
+  - id: cell
+    name: Cell
+    full_name: Cell (Cell Press)
+    kind: journal
+    domain: life-med-cns
+    tier: S
+    aliases: [cell-press]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-life-med-cns]
+    hard_gates:
+      max_display_items: 7
+      blinding: single_blind
+      mandatory_sections: [highlights, data_availability]
+    soul_delta:
+      fatal_anti_patterns:
+        - "Missing STAR Methods Key Resources Table (KRT) or descriptive finding lacking causal mechanistic closure"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.cell.com/cell/authors"
+
+  - id: nature-methods
+    name: Nature Methods
+    full_name: Nature Methods (Nature Portfolio)
+    kind: journal
+    domain: life-med-methods
+    tier: S
+    aliases: [nat-methods]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-life-med-cns]
+    hard_gates:
+      word_limit: 3500
+      abstract_word_limit: 150
+      max_display_items: 6
+      blinding: single_blind_optional_double
+      mandatory_sections: [data_availability]
+    soul_delta:
+      fatal_anti_patterns:
+        - "Orthogonal mismatch vs Nature: lacks broad tool generality, peer-runnable open code, or fair SOTA benchmarking against established tools"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nature.com/nmeth/for-authors"
+
+  - id: nature-neuroscience
+    name: Nature Neuroscience
+    full_name: Nature Neuroscience (Nature Portfolio)
+    kind: journal
+    domain: life-med-neuro
+    tier: S
+    aliases: [nat-neurosci]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-life-med-cns, soul-medai-bioinfo]
+    hard_gates:
+      word_limit: 4000
+      abstract_word_limit: 150
+      max_display_items: 8
+      blinding: single_blind_optional_double
+      mandatory_sections: [data_availability, irb_statement]
+    soul_delta:
+      fatal_anti_patterns:
+        - "Circuit/neural pseudoreplication (treating correlated trials/neurons as independent subjects) or purely correlational decoding without causal circuit insight"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nature.com/neuro/for-authors"
+
+  - id: nature-communications
+    name: Nature Communications
+    full_name: Nature Communications (Nature Portfolio Open Access)
+    kind: journal
+    domain: life-med-cns
+    tier: A
+    aliases: [nat-commun]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-life-med-cns]
+    hard_gates:
+      word_limit: 5000
+      abstract_word_limit: 150
+      max_display_items: 10
+      blinding: single_blind_optional_double
+      mandatory_sections: [data_availability]
+    review_process:
+      oa_model: fully_gold_oa_mandatory_apc
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nature.com/ncomms/submit"
+
+  - id: nejm
+    name: NEJM
+    full_name: New England Journal of Medicine
+    kind: journal
+    domain: life-med-clinical
+    tier: S
+    aliases: [new-england-journal-medicine]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-life-med-cns, soul-medai-bioinfo]
+    hard_gates:
+      word_limit: 2700
+      abstract_word_limit: 250
+      max_display_items: 5
+      blinding: single_blind
+      mandatory_sections: [irb_statement, data_availability]
+    soul_delta:
+      fatal_anti_patterns:
+        - "Missing prospective trial pre-registration, study protocol, Statistical Analysis Plan (SAP), or CONSORT flow diagram"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.nejm.org/author-center/new-manuscripts"
+
+  - id: the-lancet
+    name: The Lancet
+    full_name: The Lancet (Elsevier)
+    kind: journal
+    domain: life-med-clinical
+    tier: S
+    aliases: [lancet]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-life-med-cns, soul-medai-bioinfo]
+    hard_gates:
+      word_limit: 3500
+      abstract_word_limit: 300
+      blinding: single_blind
+      mandatory_sections: [irb_statement, data_availability]
+    soul_delta:
+      fatal_anti_patterns:
+        - "Missing mandatory 'Research in context' panel (Evidence before this study / Added value / Implications) or CONSORT/STROBE compliance"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.thelancet.com/lancet/information-for-authors"

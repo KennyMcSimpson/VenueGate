@@ -1,0 +1,452 @@
+venues:
+  - id: acm-tog
+    name: ACM TOG
+    full_name: ACM Transactions on Graphics
+    kind: journal
+    domain: graphics-journal
+    tier: S
+    aliases: [tog]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-graphics-vis]
+    hard_gates:
+      template: acmart_acmtog
+      columns: 2
+      blinding: single_blind_direct_double_blind_siggraph
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tog/author-guidelines"
+
+  - id: ieee-tvcg
+    name: IEEE TVCG
+    full_name: IEEE Transactions on Visualization and Computer Graphics
+    kind: journal
+    domain: graphics-journal
+    tier: S
+    aliases: [tvcg]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-cs
+    souls: [soul-graphics-vis]
+    hard_gates:
+      page_limit: 18
+      free_page_limit: 12
+      blinding: single_blind_optional_double
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.computer.org/csdl/journal/tg"
+
+  - id: acm-tochi
+    name: ACM TOCHI
+    full_name: ACM Transactions on Computer-Human Interaction
+    kind: journal
+    domain: hci-journal
+    tier: A
+    aliases: [tochi]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-hci-education]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: double_blind
+      mandatory_sections: [irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/tochi/author-guidelines"
+
+  - id: ijhcs
+    name: IJHCS
+    full_name: International Journal of Human-Computer Studies (Elsevier)
+    kind: journal
+    domain: hci-journal
+    tier: A
+    aliases: [elsevier-ijhcs]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-hci-education]
+    hard_gates:
+      word_limit: 25000
+      blinding: double_blind
+      mandatory_sections: [highlights, data_availability, irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies"
+
+  - id: ieee-tro
+    name: IEEE T-RO
+    full_name: IEEE Transactions on Robotics
+    kind: journal
+    domain: robotics-journal
+    tier: S
+    aliases: [tro, t-ro]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-ras
+    souls: [soul-robotics]
+    hard_gates:
+      page_limit: 18
+      camera_ready_page_limit: 20
+      free_page_limit: 12
+      page_count_policy: all_inclusive
+      blinding: soft_double_blind
+      short_paper_category_retired: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.ieee-ras.org/publications/t-ro"
+
+  - id: ijrr
+    name: IJRR
+    full_name: International Journal of Robotics Research (SAGE)
+    kind: journal
+    domain: robotics-journal
+    tier: S
+    aliases: [sage-ijrr]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-robotics]
+    hard_gates:
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://journals.sagepub.com/home/ijr"
+
+  - id: science-robotics
+    name: Science Robotics
+    full_name: Science Robotics (AAAS)
+    kind: journal
+    domain: robotics-journal
+    tier: S
+    aliases: [scirobotics]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-robotics, soul-life-med-cns]
+    hard_gates:
+      word_limit: 15000
+      abstract_word_limit: 250
+      max_display_items: 10
+      blinding: single_blind
+      forbid_ai_generated_images: true
+      mandatory_sections: [data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.science.org/journal/scirobotics"
+
+  - id: ieee-ral
+    name: IEEE RA-L
+    full_name: IEEE Robotics and Automation Letters
+    kind: journal
+    domain: robotics-journal
+    tier: A
+    aliases: [ral, ra-l]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-ras
+    souls: [soul-robotics]
+    hard_gates:
+      page_limit: 8
+      free_page_limit: 6
+      page_count_policy: all_inclusive
+      forbid_appendix: true
+      blinding: soft_double_blind
+    review_process:
+      journal_to_conference_window_days: 270
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.ieee-ras.org/publications/ra-l"
+
+  - id: ieee-tmi
+    name: IEEE TMI
+    full_name: IEEE Transactions on Medical Imaging
+    kind: journal
+    domain: medai-journal
+    tier: S
+    aliases: [tmi]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-embs
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      page_limit: 10
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ieeetmi.org"
+
+  - id: media
+    name: Medical Image Analysis
+    full_name: Medical Image Analysis (Elsevier / MICCAI Official Journal)
+    kind: journal
+    domain: medai-journal
+    tier: S
+    aliases: [med-image-anal]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      blinding: single_blind
+      highlights_max_chars_each: 85
+      mandatory_sections: [highlights, data_availability, irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciencedirect.com/journal/medical-image-analysis"
+
+  - id: ieee-tbme
+    name: IEEE TBME
+    full_name: IEEE Transactions on Biomedical Engineering
+    kind: journal
+    domain: medai-journal
+    tier: A
+    aliases: [tbme]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-embs
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      page_limit: 12
+      free_page_limit: 8
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.embs.org"
+
+  - id: ieee-tnsre
+    name: IEEE TNSRE
+    full_name: IEEE Transactions on Neural Systems and Rehabilitation Engineering
+    kind: journal
+    domain: medai-neuro-journal
+    tier: S
+    aliases: [tnsre]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-embs
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      page_limit: 10
+      page_count_policy: body_only
+      blinding: single_blind
+      forbid_merged_ref_numbers: true
+      mandatory_sections: [irb_statement]
+    review_process:
+      oa_model: fully_gold_oa_mandatory_apc
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.embs.org"
+
+  - id: ieee-jbhi
+    name: IEEE JBHI
+    full_name: IEEE Journal of Biomedical and Health Informatics
+    kind: journal
+    domain: medai-journal
+    tier: A
+    aliases: [jbhi]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-embs
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      page_limit: 12
+      free_page_limit: 8
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [irb_statement]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.embs.org"
+
+  - id: bioinformatics
+    name: Bioinformatics
+    full_name: Bioinformatics (Oxford University Press)
+    kind: journal
+    domain: medai-bioinfo-journal
+    tier: A
+    aliases: [oup-bioinformatics]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-medai-bioinfo]
+    hard_gates:
+      page_limit: 7
+      application_note_page_limit: 4
+      page_count_policy: all_inclusive
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+      code_free_maintenance_years: 2
+    review_process:
+      oa_model: fully_gold_oa_mandatory_apc
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://academic.oup.com/bioinformatics/pages/instructions_for_authors"
+
+  - id: jacm
+    name: JACM
+    full_name: Journal of the ACM
+    kind: journal
+    domain: theory-journal
+    tier: S
+    aliases: [journal-acm]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/jacm/author-guidelines"
+
+  - id: sicomp
+    name: SICOMP
+    full_name: SIAM Journal on Computing
+    kind: journal
+    domain: theory-journal
+    tier: A
+    aliases: [siam-j-comput]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-open-academic
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: siamart
+      columns: 1
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.siam.org/publications/journals/siam-journal-on-computing-sicomp"
+
+  - id: ieee-tit
+    name: IEEE TIT
+    full_name: IEEE Transactions on Information Theory
+    kind: journal
+    domain: theory-journal
+    tier: A
+    aliases: [tit, trans-it]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      page_limit: 25
+      single_column_initial_limit: 50
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    soul_delta:
+      notes:
+        - "Effective May 1, 2025: strict cap of <=50 single-column pages initial / <=25 double-column pages final."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.itsoc.org/publications/ieee-transactions-information-theory"
+
+  - id: iandc
+    name: Information and Computation
+    full_name: Information and Computation (Elsevier)
+    kind: journal
+    domain: theory-journal
+    tier: A
+    aliases: [ic-elsevier]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-elsevier
+    souls: [soul-crypto-theory-cs, soul-pl-formal]
+    hard_gates:
+      blinding: single_blind
+      mandatory_sections: [data_availability]
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciencedirect.com/journal/information-and-computation"
+
+  - id: acm-csur
+    name: ACM CSUR
+    full_name: ACM Computing Surveys
+    kind: journal
+    domain: survey-general
+    tier: S
+    aliases: [csur]
+    rankings: { ccf_2022: null, ccf_2026: null, csrankings: null, icore_2026: null }
+    publisher: pub-acm-2026
+    souls: [soul-survey-archival]
+    hard_gates:
+      template: acmart_manuscript
+      columns: 1
+      page_limit: 35
+      abstract_word_limit: 100
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://dl.acm.org/journal/csur/author-guidelines"
+
+  - id: proc-ieee
+    name: Proc. IEEE
+    full_name: Proceedings of the IEEE
+    kind: journal
+    domain: survey-general
+    tier: A
+    aliases: [pieee]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-ieee-pspb
+    souls: [soul-survey-archival]
+    hard_gates:
+      recommended_page_limit: 35
+      blinding: single_blind
+    review_process:
+      submission_mode: proposal_and_invitation_driven_tutorials_surveys
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://proceedingsoftheieee.ieee.org"
+
+  - id: scis
+    name: SCIS
+    full_name: Science China Information Sciences
+    kind: journal
+    domain: cs-general
+    tier: A
+    aliases: [science-china-info-sci]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: null, icore_2026: null }
+    publisher: pub-springer-nature
+    souls: [soul-ml-empirical, soul-os-net-arch-hpc]
+    hard_gates:
+      page_limit: 16
+      page_count_policy: all_inclusive
+      blinding: single_blind
+    review_process:
+      special_columns: "MOOP (Multimedia Open Online Paper) and <=2p Letters"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sciengine.com/SCIS"

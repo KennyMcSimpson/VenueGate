@@ -1,0 +1,19 @@
+id: soul-survey-archival
+name: Flagship Archival Surveys, Tutorials & Comprehensive Journal Extensions
+rubric:
+  axes: [Original MECE Taxonomy, Systematic Coverage, Analytical Synthesis, Pedagogical Clarity, Differentiation from Recent Surveys]
+  scale: "Editorial Pre-Screen + Multi-Round Major/Minor Revision"
+review_dimensions: [MECE Taxonomy Coherence, Systematic Literature Protocol, Quantitative Comparison Matrix, Recent-Survey Differentiation, Actionable Open Challenges]
+what_wins:
+  - "Original, mutually exclusive and collectively exhaustive (MECE) taxonomy exposing underlying domain tradeoffs"
+  - "Transparent systematic search protocol (databases, queries, date window, inclusion criteria) covering foundational classics and recent 12-18 month milestones"
+  - "Explicit Cover Letter and section differentiation against surveys published in the last 3-5 years"
+fatal_anti_patterns:
+  - "Laundry-list / paper-by-paper summary lacking an original taxonomy or unifying analytical framework"
+  - "Broken MECE taxonomy mixing orthogonal axes (architecture, application, loss function) at the same tree level"
+  - "Self-centered citation bias, opaque literature sampling, or qualitative checkmark-only tables lacking unified quantitative comparisons"
+  - "Generic Future Directions boilerplate ('improve explainability and combine with LLMs') not derived from gaps in the taxonomy"
+  - "Submitting a narrow lab-report research paper to a tutorial/survey flagship (Proc. IEEE) without cross-disciplinary breadth"
+domain_method_checks:
+  - "Verify ACM CSUR ~35-page guideline cap, <=100-word unstructured abstract, and 2012 ACM CCS concepts"
+  - "Verify Proc. IEEE pre-submission proposal alignment and editorial clarity bar"

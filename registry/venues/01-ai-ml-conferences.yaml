@@ -1,0 +1,343 @@
+venues:
+  - id: neurips
+    name: NeurIPS
+    full_name: Conference on Neural Information Processing Systems
+    kind: conference
+    domain: ai-ml
+    tier: S
+    aliases: [nips, neurips2026, neurips-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: ml, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ml-empirical]
+    openreview_venue_id: NeurIPS.cc/2026/Conference
+    hard_gates:
+      template: neurips_2026
+      columns: 1
+      page_limit: 9
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [limitations, paper_checklist]
+    ai_policy:
+      disclosure_location: Paper Checklist / Methods (substantial LLM/agent components disclosed; Pangram AI check on Position track)
+    review_process:
+      platform: openreview
+      rating_scale: "1-6 integer + 4 sub-axes (1-4)"
+      rebuttal: text_only_10k_chars_no_pdf_no_links
+      reciprocal_review_penalty: reviews_withholding_to_desk_reject
+    soul_delta:
+      notes:
+        - "Broadest scope among top ML venues; requires generalizable ML insight beyond vertical application."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://neurips.cc/Conferences/2026/CallForPapers"
+
+  - id: neurips-ed
+    name: NeurIPS E&D
+    full_name: NeurIPS Evaluations and Datasets Track (formerly Datasets and Benchmarks)
+    kind: conference
+    domain: ai-ml
+    tier: S
+    aliases: [neurips-db, neurips-datasets, neurips-ed-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: ml, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ml-empirical]
+    openreview_venue_id: NeurIPS.cc/2026/Datasets_and_Benchmarks_Track
+    hard_gates:
+      template: neurips_2026
+      columns: 1
+      page_limit: 9
+      page_count_policy: body_only
+      blinding: double_blind_with_dataset_exception
+      mandatory_sections: [limitations, paper_checklist, data_availability]
+    review_process:
+      platform: openreview
+      rebuttal: text_only_10k_chars_no_pdf_no_links
+    soul_delta:
+      fatal_anti_patterns:
+        - "Missing valid Croissant metadata or 2026 mandatory Responsible AI (RAI) fields"
+        - "Scraping a leaderboard without rigorous evaluation methodology or contamination audit"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets"
+
+  - id: icml
+    name: ICML
+    full_name: International Conference on Machine Learning
+    kind: conference
+    domain: ai-ml
+    tier: S
+    aliases: [icml2026, icml-2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: ml, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ml-empirical]
+    openreview_venue_id: ICML.cc/2026/Conference
+    hard_gates:
+      template: icml2026
+      columns: 2
+      page_limit: 8
+      camera_ready_page_limit: 9
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [broader_impact, ai_disclosure]
+    ai_policy:
+      disclosure_location: Dedicated uncounted AI Disclosure Statement (2026 mandatory for substantial use; hidden PDF watermark enforcement against Policy-A reviewer LLM breaches)
+    review_process:
+      platform: openreview
+      rating_scale: "1-6 integer + 4 sub-axes (1-4)"
+      rebuttal: text_only_5k_chars_mandatory_reviewer_ack
+      reciprocal_review_penalty: mandatory_for_4plus_submissions_watermark_desk_reject
+    soul_delta:
+      fatal_anti_patterns:
+        - "Embedding hidden prompt-injection instructions in manuscript PDF (instant desk reject)"
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://icml.cc/Conferences/2026/CallForPapers"
+
+  - id: iclr
+    name: ICLR
+    full_name: International Conference on Learning Representations
+    kind: conference
+    domain: ai-ml
+    tier: S
+    aliases: [iclr2026, iclr-2026]
+    rankings: { ccf_2022: null, ccf_2026: A, csrankings: ml, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ml-empirical]
+    openreview_venue_id: ICLR.cc/2026/Conference
+    hard_gates:
+      template: iclr2026_conference
+      columns: 1
+      page_limit: 9
+      camera_ready_page_limit: 10
+      page_count_policy: body_only
+      blinding: double_blind
+      mandatory_sections: [ai_disclosure]
+    ai_policy:
+      disclosure_location: Dedicated LLM usage disclosure section (may be placed in appendix); hallucinated references trigger automated desk reject
+    review_process:
+      platform: openreview
+      public_reviews: true
+      rating_scale: "even discrete {0,2,4,6,8,10} + 3 sub-axes (1-4)"
+      rebuttal: public_interactive_pdf_revision_allowed_up_to_10p
+      reciprocal_review_penalty: 3plus_submissions_require_6_reviews_or_desk_reject
+    soul_delta:
+      notes:
+        - "Promoted directly to CCF-A in the 7th edition (March 2026)."
+        - "Only major ML venue allowing live PDF updates during rebuttal (9p -> 10p); withdrawn papers stay publicly deanonymized."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://iclr.cc/Conferences/2026/AuthorGuide"
+
+  - id: aaai
+    name: AAAI
+    full_name: AAAI Conference on Artificial Intelligence
+    kind: conference
+    domain: ai-general
+    tier: S
+    aliases: [aaai26, aaai-26, aaai2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: ai, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ai-general]
+    openreview_venue_id: AAAI.org/2026/Conference
+    hard_gates:
+      template: aaai26
+      columns: 2
+      page_limit: 7
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_author: 10
+      mandatory_sections: [paper_checklist]
+      forbidden_packages: [geometry, hyperref, navigator, times, helvet, courier, authblk, balance, flushend, CJK, float, fontenc, fullpage]
+    ai_policy:
+      disclosure_location: Prohibits large LLM-generated prose blocks; AAAI-26 pilots official non-scoring AI assistant review
+    review_process:
+      platform: openreview
+      rating_scale: "1-8 integer + 4 sub-axes (1-4)"
+      rebuttal: phase2_only_short_text_2500_chars_no_new_experiments
+      phase1_summary_reject: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://aaai.org/conference/aaai/aaai-26/"
+
+  - id: ijcai
+    name: IJCAI
+    full_name: International Joint Conference on Artificial Intelligence (IJCAI-ECAI 2026)
+    kind: conference
+    domain: ai-general
+    tier: S
+    aliases: [ijcai2026, ijcai-ecai-2026]
+    rankings: { ccf_2022: A, ccf_2026: B, csrankings: ai, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ai-general]
+    hard_gates:
+      template: ijcai26
+      columns: 2
+      page_limit: 7
+      ref_page_limit: 2
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_author: 8
+    ai_policy:
+      disclosure_location: Strictly polishing author-written prose only; generating new text/arguments/references prohibited
+    review_process:
+      platform: cmt_chairingtool
+      rating_scale: "1-9 discrete (AQ to SR)"
+      rebuttal: phase2_only_1p_pdf_one_way_no_new_experiments
+      phase1_summary_reject: true
+      prior_rejection_disclosure_months: 12
+      submission_fee_note: "IJCAI-ECAI 2026 Primary Paper Initiative charges USD 100 unless all authors have only 1 submission."
+    soul_delta:
+      notes:
+        - "Downgraded from CCF-A (2022) to CCF-B in CCF 7th edition (March 2026); merged with ECAI in 2026."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://2026.ijcai.org"
+
+  - id: colt
+    name: COLT
+    full_name: Conference on Learning Theory
+    kind: conference
+    domain: ml-theory
+    tier: S
+    aliases: [colt2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: "A*" }
+    publisher: pub-open-academic
+    souls: [soul-ml-stat-theory]
+    hard_gates:
+      template: pmlr_colt
+      columns: 1
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+    ai_policy:
+      disclosure_location: Pragmatic policy permitting math/writing assistance with encouraged acknowledgment of non-trivial LLM proof insights; reviewers strictly banned from uploading manuscripts
+    review_process:
+      platform: cmt
+      rebuttal: text_response
+      extended_abstract_1p_option: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://learningtheory.org/colt2026/"
+
+  - id: aistats
+    name: AISTATS
+    full_name: International Conference on Artificial Intelligence and Statistics
+    kind: conference
+    domain: ml-theory
+    tier: A
+    aliases: [aistats2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-ml-stat-theory, soul-ml-empirical]
+    openreview_venue_id: aistats.org/AISTATS/2026/Conference
+    hard_gates:
+      template: aistats2026
+      columns: 2
+      page_limit: 8
+      camera_ready_page_limit: 9
+      page_count_policy: body_only
+      blinding: double_blind
+      paper_size: us_letter_forbid_a4
+    review_process:
+      platform: openreview
+      rebuttal: text_2500_to_5000_chars_interactive
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://aistats.org/aistats2026/"
+
+  - id: uai
+    name: UAI
+    full_name: Conference on Uncertainty in Artificial Intelligence
+    kind: conference
+    domain: ml-theory
+    tier: A
+    aliases: [uai2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-ml-stat-theory]
+    openreview_venue_id: auai.org/UAI/2026/Conference
+    hard_gates:
+      template: uai2026
+      columns: 2
+      page_limit: 8
+      page_count_policy: body_only
+      blinding: double_blind
+      max_pdf_mb: 15
+    review_process:
+      platform: openreview
+      rating_scale: "1-10 integer"
+      rebuttal: text_interactive
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.auai.org/uai2026/"
+
+  - id: ecai
+    name: ECAI
+    full_name: European Conference on Artificial Intelligence (ECAI 2025 standalone; merged with IJCAI in 2026)
+    kind: conference
+    domain: ai-general
+    tier: A
+    aliases: [ecai2025]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: null, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-ai-general]
+    hard_gates:
+      template: ecai
+      columns: 2
+      page_limit: 7
+      ref_page_limit: 1
+      page_count_policy: body_only
+      blinding: double_blind
+    review_process:
+      platform: easychair
+      rebuttal: 72h_1000_words_no_new_experiments
+      phase1_summary_reject: false
+    provenance:
+      edition_verified: "2025"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://ecai2025.org/"
+
+  - id: alt
+    name: ALT
+    full_name: International Conference on Algorithmic Learning Theory
+    kind: conference
+    domain: ml-theory
+    tier: A
+    aliases: [alt2026]
+    rankings: { ccf_2022: C, ccf_2026: C, csrankings: null, icore_2026: B }
+    publisher: pub-open-academic
+    souls: [soul-ml-stat-theory]
+    hard_gates:
+      template: pmlr_alt
+      columns: 1
+      reading_contract_pages: 12
+      page_count_policy: body_only
+      blinding: semi_blind_ac_sees_authors
+    review_process:
+      platform: openreview
+      rebuttal: text_1_week
+      extended_abstract_1p_option: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://algorithmiclearningtheory.org/alt2026/"

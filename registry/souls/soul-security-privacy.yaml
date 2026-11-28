@@ -1,0 +1,19 @@
+id: soul-security-privacy
+name: Computer Security, Privacy & Applied Forensics
+rubric:
+  axes: [Threat Model Soundness, Technical Rigor, Practical Security Impact, Open Science, Ethics & Responsible Disclosure]
+  scale: "HotCRP 1-5 + REC Ethics Gate"
+review_dimensions: [Threat Model Clarity, Adaptive Attack Resilience, Real-World Impact (CVE/Overhead), Ethics & Responsible Disclosure, Open Science Artifacts]
+what_wins:
+  - "Crystal-clear Threat Model explicitly specifying attacker capabilities, trust roots (TCB), and excluded out-of-scope vectors"
+  - "Defense-aware adaptive attack evaluation (Carlini/Tramer) and realistic class-imbalance / temporal splits (Arp et al.)"
+  - "Responsible vulnerability disclosure timelines, Menlo Report / IRB compliance, and durable open-science artifacts"
+fatal_anti_patterns:
+  - "Vague, unrealistic, or self-contradictory Threat Model (fails the AE 3-minute threat-model check)"
+  - "AI/ML security defense tested only against static attacks without adaptive attackers, or committing Arp et al. pitfalls (temporal leakage, base-rate fallacy on 50:50 malware sets)"
+  - "Missing Responsible Disclosure timeline, IRB approval, or Menlo Report harm analysis on live-network/0-day/human-subject research"
+  - "Generic CV/ML paper wrapped in a security title (deepfake/traffic/privacy) lacking forensics physics, cross-device drift, or tight DP (epsilon, delta < 1/|D|) accounting"
+  - "System security defense omitting real CVE/exploit impact or hiding >50% SPEC/Web tail-latency overhead"
+domain_method_checks:
+  - "Verify PoPETs differential privacy accounting (delta < 1/|D|, hyperparameter privacy leakage, Pareto privacy-utility frontier)"
+  - "Verify USENIX Security '26 mandatory 1p Ethics + 1p Open Science appendices and CCS Open Science desk-reject gate"

@@ -1,0 +1,19 @@
+id: soul-se-empirical
+name: Empirical Software Engineering & Systems Engineering (SIGSOFT Standards)
+rubric:
+  axes: [Novelty, Rigor, Relevance, Verifiability & Transparency, Presentation]
+  scale: "Accept / Major Revision / Reject"
+review_dimensions: [RQ Causal Coherence, SIGSOFT Empirical Standard Fit, Effect Sizes & Non-Parametric Tests, 4-Dimension Threats to Validity, Open Science Replication]
+what_wins:
+  - "Tight alignment with ACM SIGSOFT Empirical Standards (Benchmarking, MSR, Controlled Experiment, Case Study)"
+  - "Anonymous persistent replication package (Zenodo/Figshare DOI) with deterministic scripts and raw output data"
+  - "Structured 4-dimension Threats to Validity (Internal, External, Construct, Conclusion) paired with concrete mitigations"
+fatal_anti_patterns:
+  - "Boilerplate Threats to Validity paragraph detached from the paper's actual design and failure modes"
+  - "LLM4SE / MSR data leakage: random K-fold split on chronological commits (temporal leakage) or unmitigated LLM pretraining contamination on HumanEval/Defects4J"
+  - "Reporting p-values without effect sizes (Cliff's delta / Vargha-Delaney A12) or multiple-comparison corrections"
+  - "Toy synthetic repositories disconnected from industrial constraints, false-positive costs, or real developer workflows"
+  - "Silent omission of Data Availability section / replication package without NDA/privacy justification"
+domain_method_checks:
+  - "Check Journal-First 70% originality eligibility (regular 8-10p conference extensions and pure SLRs are ineligible for ICSE/FSE JF)"
+  - "Check Services Computing scope fit (IEEE TSC rejects generic AI wrappers lacking SLA/multi-tenant/orchestration core)"

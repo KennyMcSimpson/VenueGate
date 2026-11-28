@@ -1,0 +1,18 @@
+id: pub-usenix
+name: USENIX Association Conferences
+hard_gates:
+  template: usenix-2020-09
+  columns: 2
+  blinding: double_blind
+  page_count_policy: body_only
+ai_policy:
+  authorship_allowed: false
+  copy_editing_disclosure_required: false
+  disclosure_location: Methods or Ethics/Open Science appendix (language polishing allowed; core prose/code generation prohibited)
+  reviewer_public_llm_forbidden: true
+  summary: "USENIX policy allows language editing only; prohibits AI-generated core prose/data and forbids reviewers uploading confidential papers to public LLMs."
+review_process:
+  platform: hotcrp
+  oa_model: diamond_open_access
+  rebuttal: venue_dependent
+  major_revision: venue_dependent

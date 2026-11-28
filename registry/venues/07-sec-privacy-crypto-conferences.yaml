@@ -1,0 +1,203 @@
+venues:
+  - id: ieee-sp
+    name: IEEE S&P
+    full_name: IEEE Symposium on Security and Privacy (Oakland)
+    kind: conference
+    domain: security-privacy
+    tier: S
+    aliases: [oakland, sp, sp2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: security, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: IEEEtran_compsoc
+      columns: 2
+      page_limit: 13
+      ref_plus_appendix_limit: 5
+      total_page_limit: 18
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_cycle: 6
+      mandatory_sections: [ethics]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_per_year
+      rebuttal: interactive_rebuttal
+      major_revision: none_abolished_as_is_review_plus_public_meta_review
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://sp2026.ieee-security.org/"
+
+  - id: usenix-sec
+    name: USENIX Security
+    full_name: USENIX Security Symposium
+    kind: conference
+    domain: security-privacy
+    tier: S
+    aliases: [usenix-security, usenixsec26]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: security, icore_2026: "A*" }
+    publisher: pub-usenix
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: usenix-2020-09
+      columns: 2
+      page_limit: 13
+      total_page_limit: 20
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_cycle: 7
+      mandatory_sections: [ethics, open_science]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_per_year
+      rebuttal: author_response
+      major_revision: none_abolished_2026_max_2w_shepherding
+      artifact_availability_tied_to_acceptance_2026: true
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.usenix.org/conference/usenixsecurity26"
+
+  - id: acm-ccs
+    name: ACM CCS
+    full_name: ACM SIGSAC Conference on Computer and Communications Security
+    kind: conference
+    domain: security-privacy
+    tier: S
+    aliases: [ccs, ccs2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: security, icore_2026: "A*" }
+    publisher: pub-acm-2026
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: acmart_sigconf
+      columns: 2
+      page_limit: 12
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_cycle: 7
+      mandatory_sections: [ethics, open_science]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_a_b_no_same_year_resubmit
+      rebuttal: author_response
+      major_revision: minor_revision_only_plus_shepherding
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.sigsac.org/ccs/CCS2026/"
+
+  - id: ndss
+    name: NDSS
+    full_name: Network and Distributed System Security Symposium
+    kind: conference
+    domain: security-privacy
+    tier: S
+    aliases: [ndss2026, ndss2027]
+    rankings: { ccf_2022: B, ccf_2026: A, csrankings: security, icore_2026: "A*" }
+    publisher: pub-ieee-pspb
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: IEEEtran_ndss
+      columns: 2
+      page_limit: 13
+      camera_ready_total_limit: 18
+      page_count_policy: body_only
+      blinding: double_blind
+      max_submissions_per_cycle: 6
+      mandatory_sections: [ethics]
+    review_process:
+      platform: hotcrp
+      cadence: 2_cycles_summer_fall
+      rebuttal: interactive_rebuttal
+      major_revision: allowed_6_weeks_max_1_round
+    soul_delta:
+      notes:
+        - "Promoted to CCF-A in CCF 7th edition (March 2026); only Big-4 security venue still retaining a ~6-week Major Revision."
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://www.ndss-symposium.org/ndss2026/call-for-papers/"
+
+  - id: crypto
+    name: CRYPTO
+    full_name: Annual International Cryptology Conference (IACR)
+    kind: conference
+    domain: crypto-theory
+    tier: S
+    aliases: [crypto2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: crypto, icore_2026: "A*" }
+    publisher: pub-springer-nature
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: llncs
+      columns: 1
+      page_count_policy: body_only
+      blinding: double_blind_eprint_compatible
+    review_process:
+      platform: iacr_websubrev
+      rebuttal: 1_week_author_response
+      major_revision: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://crypto.iacr.org/2026/"
+
+  - id: eurocrypt
+    name: EUROCRYPT
+    full_name: Annual International Conference on the Theory and Applications of Cryptographic Techniques (IACR)
+    kind: conference
+    domain: crypto-theory
+    tier: S
+    aliases: [eurocrypt2026]
+    rankings: { ccf_2022: A, ccf_2026: A, csrankings: crypto, icore_2026: "A*" }
+    publisher: pub-springer-nature
+    souls: [soul-crypto-theory-cs]
+    hard_gates:
+      template: llncs
+      columns: 1
+      page_count_policy: body_only
+      blinding: double_blind_eprint_compatible
+    review_process:
+      platform: iacr_websubrev
+      rebuttal: author_response
+      major_revision: none
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://eurocrypt.iacr.org/2026/"
+
+  - id: popets
+    name: PoPETs / PETS
+    full_name: Proceedings on Privacy Enhancing Technologies
+    kind: conference
+    domain: security-privacy
+    tier: A
+    aliases: [pets, popets2026]
+    rankings: { ccf_2022: B, ccf_2026: B, csrankings: security, icore_2026: A }
+    publisher: pub-open-academic
+    souls: [soul-security-privacy]
+    hard_gates:
+      template: popets_acmart_latex_only
+      columns: 2
+      page_limit: 12
+      revision_page_limit: 13
+      page_count_policy: body_only
+      blinding: double_blind
+      forbid_word_submissions: true
+      mandatory_sections: [ethics]
+    review_process:
+      cadence: quarterly_4_issues_skip_1_issue_after_reject
+      rebuttal: 500_words_total_or_250_per_reviewer
+      major_revision: 4_month_interactive_revise_with_revision_editor
+    provenance:
+      edition_verified: "2026"
+      verified_at: "2026-11-28"
+      sources:
+        - url: "https://petsymposium.org/"

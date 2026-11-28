@@ -1,0 +1,12 @@
+id: pub-ieee-sps
+extends: pub-ieee-pspb
+name: IEEE Signal Processing Society Journals
+hard_gates:
+  page_limit: 13
+  free_page_limit: 10
+  revision_page_limit: 16
+  page_count_policy: all_inclusive
+  mopc_usd_per_page: 220
+  abstract_word_limit: 250
+review_process:
+  major_revision: single_rq_no_rnr_max_1_resubmit

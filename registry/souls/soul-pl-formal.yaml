@@ -1,0 +1,19 @@
+id: soul-pl-formal
+name: Programming Languages, Compilers & Formal Verification (SIGPLAN Standards)
+rubric:
+  axes: [Significance, Originality, Correctness/Soundness, Evaluation, Clarity]
+  scale: "Accept / Minor Revision / Major Revision / Reject"
+review_dimensions: [Soundness & Completeness, Mechanized Proof Audit, Macro Benchmark Rigor, Side-Effect Cost Accounting, Verification Scalability]
+what_wins:
+  - "Air-tight soundness/completeness metatheory (progress & preservation) backed by zero-admit Coq/Rocq/Lean/Isabelle proofs"
+  - "Macro real-world benchmarks (SPEC CPU, DaCapo, LLVM/Rustc/JVM) with geometric mean, confidence intervals, and full compile-time/memory side-effect accounting"
+  - "For formal verification (CAV): head-to-head comparison against SV-COMP/SMT-COMP champions with scatter plots and algorithmic ablations"
+fatal_anti_patterns:
+  - "Soundness bug, unmodeled language corner case (concurrency/memory model/FFI/reflection), or hidden admit/sorry in claimed mechanized proofs"
+  - "Cactus-plot illusion at CAV: easy custom benchmarks hiding timeout failures without standard SV-COMP/SMT-COMP SOTA comparison or instance-level scatter plots"
+  - "Compiler/runtime evaluation cherry-picking microbenchmarks while concealing 10x compile-time or memory bloat"
+  - "Claiming full-language support while silently relying on unsound heuristics for unsafe code or dynamic features"
+  - "Misaligned ICFP genre (writing a dry incremental paper for Functional Pearl, or submitting a pure product advertisement as an Experience Report)"
+domain_method_checks:
+  - "Verify ACM SIGPLAN Empirical Evaluation Guidelines (7 axes) and Paper-to-Code theorem correspondence table"
+  - "Verify CAV track-conditional blinding (Regular/Application double-blind vs Short Tool/Industrial single-blind)"

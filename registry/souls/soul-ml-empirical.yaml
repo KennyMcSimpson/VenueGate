@@ -1,0 +1,20 @@
+id: soul-ml-empirical
+name: Empirical Machine Learning & Representation Learning
+rubric:
+  axes: [Soundness, Presentation, Contribution, Significance, Originality]
+  scale: "1-6 or {0,2,4,6,8,10}"
+review_dimensions: [Soundness, Contribution, Clarity, Reproducibility, Ablation Rigor]
+what_wins:
+  - "Clear generalizable ML principle with strong 'So what?' scientific narrative"
+  - "Controlled one-factor-at-a-time ablations isolating every proposed component"
+  - "Up-to-date SOTA baselines (within last 6-12 months) under matched compute budgets"
+fatal_anti_patterns:
+  - "Decorative weak theorem with unrealistic assumptions (e.g., strong convexity on deep nets) that fails line-by-line scrutiny"
+  - "Incremental A+B module stitching without explaining why the gain occurs"
+  - "Toy-scale evaluation only (MNIST/CIFAR-10) or outdated baselines missing recent arXiv/conference SOTA"
+  - "Missing compute/parameter/latency tradeoff when spending 10x FLOPs for marginal accuracy gain"
+  - "Hallucinated or unverified citations triggering automated paper-integrity desk rejection"
+domain_method_checks:
+  - "Multi-seed mean +/- std and statistical significance on small gains"
+  - "Explicit Limitations section and reproducibility hyperparameters"
+  - "Train/test data contamination audit for LLM/foundation-model benchmarks"

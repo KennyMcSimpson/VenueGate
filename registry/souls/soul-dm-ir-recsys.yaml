@@ -1,0 +1,19 @@
+id: soul-dm-ir-recsys
+name: Data Mining, Information Retrieval, Web & Recommender Systems
+rubric:
+  axes: [Technical Quality, Relevance, Novelty, Reproducibility, Experimental Rigor]
+  scale: "1-4 (KDD) or OpenReview discrete"
+review_dimensions: [Split Isolation, Full-Ranking Fidelity, Baseline Tuning, Cold-Start/Popularity Slices, Statistical Tests]
+what_wins:
+  - "Leak-free global temporal data splits with full-ranking evaluation across tuned strong baselines"
+  - "Cold-start, long-tail, and popularity-bias slice analysis paired with Wilcoxon signed-rank significance tests"
+  - "For Applied Data Science tracks: verified post-launch online A/B metrics and candid production lessons learned"
+fatal_anti_patterns:
+  - "Offline data leakage via random splitting or non-global leave-one-out on timestamped interactions (Ji et al. flaw)"
+  - "Sampled evaluation metrics (99/100 negative samples) instead of full-ranking (Krichene & Rendle distortion)"
+  - "Weak/untuned baselines failing to beat well-tuned ItemKNN, EASE, RP3beta, LightGCN, or BM25 (Ferrari Dacrema flaw)"
+  - "Submitting a pure offline benchmark paper to KDD ADS track without post-launch production quantification"
+  - "Reporting +0.4% NDCG gain without paired statistical significance (Wilcoxon/t-test + multiple-comparison correction), especially at no-rebuttal venues (SIGIR/WSDM/CIKM/ICDM)"
+domain_method_checks:
+  - "Verify LLM4Rec/RAG latency, throughput, and ablation separating pretrained world knowledge from collaborative signal"
+  - "Verify Web-centric relevance for WWW submissions to avoid Out-of-Scope desk rejection"

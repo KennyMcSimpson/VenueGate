@@ -1,0 +1,17 @@
+id: pub-ieee-pspb
+name: IEEE Publications (PSPB Operations Manual)
+hard_gates:
+  template: IEEEtran
+  columns: 2
+  blinding: single_blind
+  conference_extension_policy: "IEEE PSPB 8.2.4.F: requires >=30% substantial new technical content, explicit citation of prior conference paper, original PDF upload, and standalone Summary of Differences."
+ai_policy:
+  authorship_allowed: false
+  copy_editing_disclosure_required: false
+  disclosure_location: Acknowledgments (specify AI tool, version, affected sections, and extent of generation)
+  reviewer_public_llm_forbidden: true
+  summary: "IEEE PSPB 8.2.1.B.10 & C.5: AI cannot be listed as author; generated text/code/figures must be disclosed in Acknowledgments; reviewers strictly forbidden from uploading manuscripts to public LLMs."
+review_process:
+  oa_model: hybrid_oa_2026_apc_2800
+  rebuttal: none
+  major_revision: allowed_limited

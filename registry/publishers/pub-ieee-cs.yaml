@@ -1,0 +1,11 @@
+id: pub-ieee-cs
+extends: pub-ieee-pspb
+name: IEEE Computer Society Transactions
+hard_gates:
+  page_limit: 14
+  free_page_limit: 12
+  page_count_policy: all_inclusive
+  mopc_usd_per_page: 220
+  abstract_word_limit: 250
+review_process:
+  major_revision: limited_1_to_2_rounds_or_rnr
